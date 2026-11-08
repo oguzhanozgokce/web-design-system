@@ -1,0 +1,8 @@
+{
+  "name": "expandable-card",
+  "type": "registry:ui",
+  "title": "Expandable Card",
+  "description": "A media card that expands into a detail dialog with shared image and title transitions, pointer lighting and a full-screen mobile layout.",
+  "category": "layout",
+  "files": ["ui/expandable-card.tsx"]
+}

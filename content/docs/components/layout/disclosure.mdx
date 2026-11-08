@@ -143,11 +143,14 @@ ignored; in a `separated` one it defaults to `surface`.
 | `children`    | `ReactNode`                   |         |
 | `description` | `ReactNode`                   |         |
 | `startIcon`   | `ReactNode`                   |         |
+| `indicator`   | `ReactNode`                   | chevron |
 | `level`       | `1 \| 2 \| 3 \| 4 \| 5 \| 6`  | `3`     |
 | `className`   | `string \| (state) => string` |         |
 
 Renders a heading of the given `level` with a [React Aria Button](https://react-aria.adobe.com/Button)
 inside. Other button props, such as `onHoverStart`, are passed through.
+
+`indicator` replaces the decorative chevron, as in [FAQ](/docs/components/layout/faq).
 
 ### DisclosurePanel
 

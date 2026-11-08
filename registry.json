@@ -847,6 +847,36 @@
       ]
     },
     {
+      "name": "expandable-card",
+      "type": "registry:ui",
+      "title": "Expandable Card",
+      "description": "A media card that expands into a detail dialog with shared image and title transitions, pointer lighting and a full-screen mobile layout.",
+      "categories": [
+        "layout"
+      ],
+      "dependencies": [
+        "motion",
+        "react-aria-components"
+      ],
+      "registryDependencies": [
+        "@ds/button",
+        "@ds/ds-provider",
+        "@ds/icon-button",
+        "@ds/license",
+        "@ds/motion",
+        "@ds/theme-scope",
+        "@ds/use-controllable-state",
+        "@ds/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ds/ui/expandable-card.tsx",
+          "type": "registry:ui",
+          "target": "@ui/expandable-card.tsx"
+        }
+      ]
+    },
+    {
       "name": "fab",
       "type": "registry:ui",
       "title": "FAB",
@@ -870,6 +900,33 @@
           "path": "registry/ds/ui/fab.tsx",
           "type": "registry:ui",
           "target": "@ui/fab.tsx"
+        }
+      ]
+    },
+    {
+      "name": "faq",
+      "type": "registry:ui",
+      "title": "FAQ",
+      "description": "An editorial FAQ section with numbered questions, a moving active rail, a pointer-responsive illustration and split or centered layouts.",
+      "categories": [
+        "layout"
+      ],
+      "dependencies": [
+        "motion",
+        "react-aria-components"
+      ],
+      "registryDependencies": [
+        "@ds/disclosure",
+        "@ds/ds-provider",
+        "@ds/license",
+        "@ds/motion",
+        "@ds/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ds/ui/faq.tsx",
+          "type": "registry:ui",
+          "target": "@ui/faq.tsx"
         }
       ]
     },

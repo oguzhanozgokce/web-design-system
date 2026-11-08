@@ -1,0 +1,91 @@
+---
+title: Expandable Card
+description: A media card that grows into a detail dialog and returns to its place.
+---
+
+<ComponentPreview name="expandable-card-demo" align="stretch" />
+
+## Installation
+
+<InstallCommand name="expandable-card" />
+
+## Usage
+
+```tsx
+import { ExpandableCard } from '@/components/ds/expandable-card';
+
+<ExpandableCard
+  title="A closer look"
+  description="Discover the details behind the image."
+  media={<img src="/landscape.jpg" alt="A mountain reflected in a lake" />}
+>
+  <p>The full story goes here.</p>
+</ExpandableCard>;
+```
+
+With media, the default `cover` layout places the caption over a full-bleed image. The image and
+caption move together into the detail view. Pointer hover adds soft lighting and image zoom.
+Below 640px, the dialog fills the viewport; long content scrolls beneath the close button.
+
+Keep `media` non-interactive: it appears inside the trigger and again in the dialog. Put links,
+forms and actions in `children`, which mount only while the detail view is present.
+
+## Examples
+
+### Controlled, without media
+
+Use `isOpen` and `onOpenChange` to open from another action. The render function provides `close`.
+
+<ComponentPreview name="expandable-card-controlled" />
+
+### Stacked caption
+
+`layout="stacked"` separates the image and caption. `size="lg"` widens the desktop dialog.
+
+<ComponentPreview name="expandable-card-stacked" />
+
+## API
+
+| Prop                     | Type                                            | Default              |
+| ------------------------ | ----------------------------------------------- | -------------------- |
+| `title`                  | `string`                                        | required             |
+| `layout`                 | `'cover' \| 'stacked'`                          | `'cover'` with media |
+| `description`, `eyebrow` | `string`                                        |                      |
+| `media`                  | `ReactNode`                                     |                      |
+| `children`               | `ReactNode \| ({ close }) => ReactNode`         | required             |
+| `variant`                | `'outline' \| 'elevated' \| 'soft'`             | `'outline'`          |
+| `size`                   | `'md' \| 'lg'`                                  | `'md'`               |
+| `isOpen`, `defaultOpen`  | `boolean`                                       | `false`              |
+| `onOpenChange`           | `(isOpen: boolean) => void`                     |                      |
+| `isDisabled`             | `boolean`                                       | `false`              |
+| `labels`                 | `Partial<ExpandableCardLabels>`                 |                      |
+| `className`              | React Aria button class name or render function |                      |
+| `dialogClassName`        | `string`                                        |                      |
+
+`size` sets the desktop dialog's maximum width: 672px or 896px. Other React Aria Button props
+and `ref` go to the trigger, except `onPress`, `isPending` and `style`.
+
+### Labels
+
+Set `labels` locally or `<DSProvider labels={{ expandableCard: { … } }}>` app-wide.
+
+| Key      | Default         |
+| -------- | --------------- |
+| `expand` | `View details`  |
+| `close`  | `Close details` |
+
+### Styles and data attributes
+
+`expandableCardStyles` exposes the slots used by the component. The trigger has
+`data-slot="expandable-card"`, `data-variant`, `data-layout`, `data-expanded`, `data-motion` and React Aria's
+hover, press, focus and disabled states. Other parts use `expandable-card-` followed by
+`preview`, `face`, `media`, `image`, `scrim`, `heading`, `eyebrow`, `title`, `description`, `cue`, `spotlight`,
+`overlay`, `backdrop`, `surface`, `dialog`, `scroll` or `content`. The surface also has `data-size`.
+
+## Accessibility
+
+- The visible caption names the trigger. The title and description label the dialog.
+- Enter or Space opens. Escape, the close button or pressing the backdrop closes and restores focus.
+- The detail view traps focus. Its actions are separate from the trigger.
+- Reduced motion uses fades without shared movement, hover zoom or lighting. Disabled motion
+  changes views immediately. Portal content preserves provider direction and theme.

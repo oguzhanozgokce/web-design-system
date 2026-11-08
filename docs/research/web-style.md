@@ -389,6 +389,30 @@ Keep 40px drag controls and consumer-owned content. Dim the source and show a pr
 line during drag; commit order only on completed drops. Animate committed positions with a 250ms
 fluid transform, suppressed under reduced motion. See [the study](reorderable-list.md).
 
+### 2.46 Expandable card
+
+Outline, elevated or soft card with a 20px container radius. With media, default to a full-bleed
+cover with caption over a `media-surface` scrim and matching `on-media-surface` text; `stacked`
+separates image and caption. These media roles use the inverse neutral pair in light mode and
+the lowest neutral surface pair in dark mode. A shared surface, media and heading expand into a
+24px-radius detail dialog over 350ms `ease-fluid`; body content follows with a short fade and rise.
+Hover adds neutral pointer lighting and 4% image zoom. The dialog fills the viewport
+below 640px, keeps its close action visible and scrolls long content. Closing reverses to the
+source card without moving the surrounding layout. Reduced motion uses fades; disabled motion
+is immediate. Original implementation guided by [Motion layout animation](https://motion.dev/docs/react-layout-animations)
+and [React Aria modal](https://react-aria.adobe.com/Modal) contracts.
+
+### 2.47 FAQ
+
+Split editorial heading and numbered, 20px-radius question cards; a centered layout omits artwork.
+Use raised neutral surfaces, subtle borders and a small primary rail on the active question.
+Disclosure owns expansion and search-in-page. A decorative card stack responds to pointer velocity
+through shared springs and fans on question changes; the rail moves with 350ms `ease-fluid`.
+Hide artwork and stack columns below 1024px. Reduced motion removes spatial effects; disabled
+motion is immediate. Original design informed by [HeroUI FAQ layout](https://heroui.com/en/docs/react/components/accordion#faq-layout),
+[EasyUI FAQ](https://easyui.site/components/faq) and [Astryx surfaces](https://astryx.atmeta.com/components);
+no reference source copied.
+
 ## 3. Variant API for actions and the rest of the library
 
 Use `variant` for treatment, `tone` for semantic intent and `size` for density. Shared vocabulary:

@@ -89,6 +89,8 @@ and virtualised rows; keyboard sort shortcuts; a bottom-of-viewport selection ba
 
 ## Wave 3 — Motion and micro-interactions
 
+✅ ExpandableCard — shared card-to-dialog transition, pointer lighting and full-screen mobile detail.
+
 HoldToConfirmButton, SlideToConfirm, Marquee, SplitText / Typewriter / ShinyText / GradientText,
 SpotlightCard, ShineBorder / BorderBeam, MagneticButton, Reveal (`data-reveal`), ScrollProgress,
 LoadingIndicator (morphing shapes), DotGrid / GradientMesh / Aurora backgrounds, Confetti,
@@ -97,9 +99,11 @@ rolling counter moved into wave 2.
 
 ## Wave 4 — Blocks and page templates
 
+✅ FAQ — split/centered section, numbered disclosures and interactive artwork.
+
 AppShell (sidebar + top bar), DashboardOverview, DataTablePage, SettingsPage, SignIn, SignUp,
 OtpVerification, ForgotPassword, AccountMenu, ActiveSessions, NotificationsPanel, SupportInbox,
-FeedbackForm, DeleteAccount, Pricing, Faq, Hero, FeatureGrid, Cta, Footer, EmptyStates,
+FeedbackForm, DeleteAccount, Pricing, Hero, FeatureGrid, Cta, Footer, EmptyStates,
 KanbanBoard, OnboardingSteps, LegalPage with table of contents.
 
 ## Wave 5 — Distribution

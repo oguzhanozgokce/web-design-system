@@ -42,6 +42,25 @@ function SettingsAccordion(props: {
 }
 
 describe('Disclosure', () => {
+  it('renders a custom decorative indicator without changing the trigger name', async () => {
+    const screen = await renderWithDS(
+      <Disclosure>
+        <DisclosureTrigger indicator={<span data-testid="custom-indicator">+</span>}>
+          Workspace access
+        </DisclosureTrigger>
+        <DisclosurePanel>Invite a teammate.</DisclosurePanel>
+      </Disclosure>,
+    );
+    await expect
+      .element(screen.getByRole('button', { name: 'Workspace access', exact: true }))
+      .toBeVisible();
+    expect(
+      screen
+        .getByTestId('custom-indicator')
+        .element()
+        .closest('[data-slot="disclosure-indicator"]'),
+    ).toHaveAttribute('aria-hidden', 'true');
+  });
   it('renders a heading with a trigger button on a surface by default', async () => {
     const screen = await renderWithDS(
       <Disclosure>
