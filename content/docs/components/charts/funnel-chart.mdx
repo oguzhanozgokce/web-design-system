@@ -31,6 +31,10 @@ give 70%, 50%, 30% per transition and 10.5% overall. Geometry uses the largest c
 Use observations from the same cohort and measurement window; unrelated event totals do not
 describe a conversion funnel.
 
+Pointing at a stage keeps it at full strength, dims the rest of the ribbon and marks its label.
+A tap does the same on touch screens, and the arrow keys move the emphasis once the flow has
+focus. Read or control it with `activeIndex`, `defaultActiveIndex` and `onActiveIndexChange`.
+
 The chart inherits the card's accessible title, description and table view. Period changes belong
 to ChartCard and the application; FunnelChart only renders the supplied stages. Standalone charts
 accept an accessible name and an explicit `view`.
@@ -59,29 +63,39 @@ visible, including rates above 100%; they are not silently clamped to a decreasi
 
 ## API
 
-| Prop                                                | Type                         | Default                |
-| --------------------------------------------------- | ---------------------------- | ---------------------- |
-| `stages`                                            | `readonly FunnelStage[]`     | required               |
-| `palette`                                           | `'mono' \| 'categorical'`    | `'mono'`               |
-| `monoColor`                                         | `'primary' \| 'neutral'`     | `'primary'`            |
-| `view`                                              | `'chart' \| 'table'`         | card view or `'chart'` |
-| `valueFormatOptions`                                | `Intl.NumberFormatOptions`   | locale default         |
-| `labels`                                            | `Partial<FunnelChartLabels>` | English defaults       |
-| `aria-label`, `aria-labelledby`, `aria-describedby` | `string`                     | inherited from card    |
-| `className`                                         | `string`                     |                        |
+| Prop                                                | Type                              | Default                |
+| --------------------------------------------------- | --------------------------------- | ---------------------- |
+| `stages`                                            | `readonly FunnelStage[]`          | required               |
+| `palette`                                           | `'mono' \| 'categorical'`         | `'mono'`               |
+| `monoColor`                                         | `'primary' \| 'neutral'`          | `'primary'`            |
+| `view`                                              | `'chart' \| 'table'`              | card view or `'chart'` |
+| `activeIndex`                                       | `number \| null`                  |                        |
+| `defaultActiveIndex`                                | `number \| null`                  | `null`                 |
+| `onActiveIndexChange`                               | `(index: number \| null) => void` |                        |
+| `valueFormatOptions`                                | `Intl.NumberFormatOptions`        | locale default         |
+| `labels`                                            | `Partial<FunnelChartLabels>`      | English defaults       |
+| `aria-label`, `aria-labelledby`, `aria-describedby` | `string`                          | inherited from card    |
+| `className`                                         | `string`                          |                        |
 
 `FunnelStage` has a unique `id`, a `label`, a numeric `value` and optional `ChartColor`.
 `defaultFunnelChartLabels` exports `title`, `flow`, `stage`, `count`, `previous`, `first`, `overall`,
-`unavailable` and `empty`. Override through `labels` or `DSProvider`'s `funnelChart` namespace.
+`unavailable`, `empty` and the `stageAnnouncement` and `rateValue` templates. Override through `labels` or `DSProvider`'s `funnelChart` namespace.
 Counts and percentages follow the provider locale.
 
-The root is `data-slot="funnel-chart"` with `data-palette` and `data-view`; the SVG uses
-`data-slot="funnel-flow"`. Table parts reuse the shared Chart slots.
+The root is `data-slot="funnel-chart"` with `data-palette`, `data-view` and `data-active` while a
+stage is emphasised. The SVG uses `data-slot="funnel-flow"`; each `funnel-segment` carries
+`data-active` or `data-dimmed`, and the matching `funnel-stage` label carries `data-active`. Table
+parts reuse the shared Chart slots.
 
 ## Accessibility and motion
 
-The ribbon is decorative; a named table communicates every count and rate without relying on
-colour, hovering or SVG keyboard interactions. The chart has no pointer-move state or per-frame
-data recalculation. Only the ribbon enters, using a short tween; reduced motion removes scaling
-and disabled motion removes the fade too. BoardUI's public funnel preview informed the flow
-idea; its Pro source is not used.
+A named table communicates every count and rate without relying on colour, hovering or the
+ribbon. The flow region takes focus: Left and Right move between stages, mirrored in RTL, Home and
+End jump to the ends and Escape clears the emphasis. Each key move announces the stage, its count
+and its rates; leaving the region clears it. Pointer hits are whole stage columns, so moving
+across the ribbon never passes through an unemphasised gap.
+
+Dimming is an opacity change on the other segments: 150ms to dim and 250ms to restore, with no
+movement, so it stays under reduced motion. Disabled motion makes it immediate. The ribbon enters
+once with a short tween; reduced motion removes its scaling and disabled motion removes the fade
+too. BoardUI's public funnel preview informed the flow idea; its Pro source is not used.

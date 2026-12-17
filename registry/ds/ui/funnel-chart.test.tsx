@@ -1,3 +1,4 @@
+import { page, userEvent } from 'vitest/browser';
 import { expectNoA11yViolations, renderWithDS } from '@/test/utils';
 import { ChartCard } from '@/registry/ds/ui/chart-card';
 import { FunnelChart } from '@/registry/ds/ui/funnel-chart';
@@ -43,6 +44,67 @@ describe('FunnelChart', () => {
       .toBeVisible();
     await expect.element(screen.getByRole('cell', { name: '1.234', exact: true })).toBeVisible();
     await expect.element(screen.getByRole('row', { name: /Finished 617 50.*50/ })).toBeVisible();
+  });
+
+  it('emphasises the hovered stage, dims the others and restores them on leave', async () => {
+    const changes: (number | null)[] = [];
+    const screen = await renderWithDS(
+      <div style={{ width: 600 }}>
+        <FunnelChart
+          aria-label="Activation"
+          stages={stages}
+          onActiveIndexChange={(index) => changes.push(index)}
+        />
+      </div>,
+      { provider: { motion: 'disabled' } },
+    );
+    const flow = screen.container.querySelector<HTMLElement>('[data-slot="funnel-flow"]')!;
+    const segments = [...screen.container.querySelectorAll('[data-slot="funnel-segment"]')];
+    const labels = [...screen.container.querySelectorAll('[data-slot="funnel-stage"]')];
+    const box = flow.getBoundingClientRect();
+    await page.elementLocator(flow).hover({ position: { x: box.width * 0.5, y: box.height / 2 } });
+    await expect
+      .poll(() => segments.map((segment) => getComputedStyle(segment).opacity))
+      .toEqual(['0.38', '1', '0.38']);
+    expect(labels.map((label) => label.hasAttribute('data-active'))).toEqual([false, true, false]);
+    await userEvent.unhover(flow);
+    await expect
+      .poll(() => segments.map((segment) => getComputedStyle(segment).opacity))
+      .toEqual(['1', '1', '1']);
+    expect(changes).toEqual([1, null]);
+  });
+
+  it('moves between stages with the keyboard, announces each one and mirrors in RTL', async () => {
+    const screen = await renderWithDS(<FunnelChart aria-label="Activation" stages={stages} />);
+    const live = () => screen.container.querySelector('[data-slot="chart-live"]')!.textContent;
+    const active = () =>
+      [...screen.container.querySelectorAll('[data-slot="funnel-segment"]')].findIndex((segment) =>
+        segment.hasAttribute('data-active'),
+      );
+    await userEvent.tab();
+    await userEvent.keyboard('{ArrowRight}{ArrowRight}');
+    await expect.poll(live).toBe('Signed in: 70, Of previous step: 70%, Of first step: 70%');
+    await userEvent.keyboard('{End}{ArrowRight}');
+    await expect.poll(active).toBe(2);
+    await userEvent.keyboard('{Home}');
+    await expect.poll(live).toBe('Installed: 100, Of first step: 100%');
+    await userEvent.keyboard('{Escape}');
+    await expect.poll(active).toBe(-1);
+    expect(live()).toBe('');
+    await screen.unmount();
+
+    const rtl = await renderWithDS(<FunnelChart aria-label="Activation" stages={stages} />, {
+      locale: 'ar',
+    });
+    await userEvent.tab();
+    await userEvent.keyboard('{ArrowLeft}{ArrowLeft}');
+    await expect
+      .poll(() =>
+        [...rtl.container.querySelectorAll('[data-slot="funnel-segment"]')].findIndex((segment) =>
+          segment.hasAttribute('data-active'),
+        ),
+      )
+      .toBe(1);
   });
 
   it('is accessible in chart and table views across light, dark and RTL', async () => {

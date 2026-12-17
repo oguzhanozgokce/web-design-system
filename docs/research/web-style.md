@@ -378,7 +378,9 @@ spatial changes. See [the consent study](cookie-consent.md) for references.
 - Lightbox: full-screen Dialog, thumbnail Tabs, native zoom overflow, named controls and retryable
   image errors. Use existing surfaces and keep panning unanimated.
 - FunnelChart: mono by default, chart roles for categorical stages, visible counts/rate denominators
-  and a semantic table. Compose period controls with ChartCard; avoid pointer-move geometry.
+  and a semantic table. Compose period controls with ChartCard. The emphasised stage stays at full
+  strength while the others drop to 38% opacity, 150ms to dim and 250ms to restore; geometry never
+  moves on hover.
 - Onboarding: a Card example with Checkbox, Disclosure and LinearProgress. Completion comes from
   application data; it has no separate registry state contract.
 

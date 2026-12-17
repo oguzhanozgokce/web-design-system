@@ -1102,8 +1102,10 @@
       "registryDependencies": [
         "@ds/chart",
         "@ds/ds-provider",
+        "@ds/labels",
         "@ds/license",
         "@ds/motion",
+        "@ds/use-controllable-state",
         "@ds/utils"
       ],
       "files": [
