@@ -2254,6 +2254,29 @@
       ]
     },
     {
+      "name": "theme-toggle",
+      "type": "registry:ui",
+      "title": "Theme Toggle",
+      "description": "An icon button that switches light and dark, revealing the new theme in a circle that grows from the button, with a stored choice and a boot script that prevents a flash.",
+      "categories": [
+        "actions"
+      ],
+      "registryDependencies": [
+        "@ds/color-scheme",
+        "@ds/ds-provider",
+        "@ds/icon-button",
+        "@ds/license",
+        "@ds/motion"
+      ],
+      "files": [
+        {
+          "path": "registry/ds/ui/theme-toggle.tsx",
+          "type": "registry:ui",
+          "target": "@ui/theme-toggle.tsx"
+        }
+      ]
+    },
+    {
       "name": "theme",
       "type": "registry:style",
       "title": "Theme",

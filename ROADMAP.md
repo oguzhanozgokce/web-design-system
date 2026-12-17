@@ -94,13 +94,16 @@ and virtualised rows; keyboard sort shortcuts; a bottom-of-viewport selection ba
 ✅ Marquee — constant-speed loop that pauses on hover, focus and a keyboard control, still under
 reduced motion.
 
+✅ ThemeToggle — light/dark switch that reveals the new theme in a circle from the button, with
+a stored choice and a boot script.
+
 ✅ HoldToConfirmButton — fills while held, drains on early release, confirms once with pending
 state for async actions.
 
 SlideToConfirm, SplitText / Typewriter / ShinyText / GradientText,
 SpotlightCard, ShineBorder / BorderBeam, MagneticButton, Reveal (`data-reveal`), ScrollProgress,
 LoadingIndicator (morphing shapes), DotGrid / GradientMesh / Aurora backgrounds, Confetti,
-ThemeToggle with view transitions, TiltCard, LiquidSwitch variant, UndoToast. DynamicIsland and the
+TiltCard, LiquidSwitch variant, UndoToast. DynamicIsland and the
 rolling counter moved into wave 2.
 
 ## Wave 4 — Blocks and page templates

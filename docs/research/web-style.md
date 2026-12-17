@@ -460,6 +460,13 @@ targets sit at the start and two small outline icon buttons at the end; the curr
 16px in the surface text role. Buttons scroll smoothly, or jump under reduced motion. No autoplay
 and no controls over the content. Show part of the next slide so the row reads as scrollable.
 
+### 2.52 Theme toggle
+
+IconButton geometry, `ghost` by default, showing the theme a press will give. The new theme is
+revealed by a circle growing from the button's centre over 450ms on `ease-fluid`; the old theme
+does not move or fade. Reduced motion cross-fades in 300ms and disabled motion switches at once.
+This is the only animation in a theme change.
+
 ## 3. Variant API for actions and the rest of the library
 
 Use `variant` for treatment, `tone` for semantic intent and `size` for density. Shared vocabulary:
