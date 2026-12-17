@@ -64,7 +64,7 @@ export const cardStyles = tv({
     heading: 'flex min-w-0 flex-1 flex-col gap-1',
     action: '-my-1 flex shrink-0 items-center gap-1',
     title: 'block font-semibold wrap-break-word text-on-surface',
-    description: 'block text-sm text-on-surface-variant',
+    description: 'block text-sm text-pretty text-on-surface-variant',
     content: 'block min-w-0 text-sm',
     footer: 'flex flex-wrap items-center justify-end gap-2',
     pending:

@@ -1,0 +1,84 @@
+---
+title: FAQ
+description: An editorial FAQ with numbered questions, a moving active rail and a playful, responsive illustration.
+---
+
+<ComponentPreview name="faq-demo" align="stretch" />
+
+## Installation
+
+<InstallCommand name="faq" />
+
+## Usage
+
+```tsx
+import { Faq } from '@/components/ds/faq';
+
+<Faq
+  title="Good questions. Clear answers."
+  defaultExpandedKeys={['start']}
+  items={[
+    {
+      id: 'start',
+      question: 'What do I need to get started?',
+      answer: <p>Create a workspace and invite your first teammate.</p>,
+    },
+  ]}
+/>;
+```
+
+Give items stable IDs. Answers accept ordinary React content, including links and actions.
+The split layout pairs questions with a pointer-responsive illustration; opening a question moves
+the active rail and fans the illustrated cards. Below 1024px the columns stack and the artwork hides.
+Custom `illustration` content is decorative and should stay non-interactive.
+
+## Examples
+
+### Centered
+
+`layout="centered"` places the heading above the list. `allowsMultipleExpanded` keeps several answers open.
+
+<ComponentPreview name="faq-centered" align="stretch" />
+
+### Controlled
+
+<ComponentPreview name="faq-controlled" align="stretch" />
+
+## API
+
+| Prop                                        | Type                       | Default                   |
+| ------------------------------------------- | -------------------------- | ------------------------- |
+| `items`                                     | `readonly FaqItem[]`       | required                  |
+| `title`, `eyebrow`, `description`, `footer` | `ReactNode`                | title/eyebrow from labels |
+| `layout`                                    | `'split' \| 'centered'`    | `'split'`                 |
+| `illustration`                              | `ReactNode`                | built-in; `null` hides it |
+| `headingLevel`                              | `1 \| 2 \| 3 \| 4 \| 5`    | `2`                       |
+| `expandedKeys`, `defaultExpandedKeys`       | `Iterable<Key>`            | none open                 |
+| `onExpandedChange`                          | `(keys: Set<Key>) => void` |                           |
+| `allowsMultipleExpanded`, `isDisabled`      | `boolean`                  | `false`                   |
+| `labels`                                    | `Partial<FaqLabels>`       |                           |
+
+`FaqItem` has `id: Key`, `question: string`, `answer: ReactNode` and optional `isDisabled`.
+Other section props, including `className` and `ref`, go to the root.
+
+### Labels and styles
+
+Set `labels` locally or `<DSProvider labels={{ faq: { … } }}>` app-wide.
+
+| Key       | Default                      |
+| --------- | ---------------------------- |
+| `eyebrow` | `FAQ`                        |
+| `title`   | `Frequently asked questions` |
+
+`faqStyles` exports the component slots. Root: `data-slot="faq"`, `data-layout`.
+Parts: `faq-header`, `faq-eyebrow`, `faq-title`, `faq-description`, `faq-artwork`,
+`faq-artwork-count`, `faq-list`, `faq-number`, `faq-toggle`, `faq-rail`, `faq-answer`, `faq-footer`.
+Questions retain [Disclosure](/docs/components/layout/disclosure)'s slots and expanded/disabled states.
+
+## Accessibility
+
+- Questions are buttons in headings one level below the section heading. Enter or Space toggles an answer.
+- Numbering, illustration and toggle glyphs are decorative; visible question text names each trigger.
+- Answer controls work independently. Collapsed answers remain searchable through browser find.
+- Reduced motion removes spatial movement and hover tilt. Disabled motion also removes transitions.
+  Numbers follow the provider locale.

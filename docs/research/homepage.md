@@ -40,3 +40,22 @@ Use a single main landmark supplied by the home layout, normal anchors and a cle
 hierarchy. Validate the page in light and dark at mobile, tablet and desktop widths. Cover only
 the new composition's wiring and full-catalogue discovery in tests; do not duplicate primitive
 keyboard or animation tests. Refresh the README overview when the page changes.
+
+## Design review — 2026-12-17
+
+Reviewed against `.claude/skills/ds-design-review/SKILL.md` at 1280px and 375px, in LTR and RTL.
+
+- Removed the uppercase monospace eyebrows and their `01 /` numbering; the headings carry each
+  section. The three principles are not a sequence, so their numbers went too.
+- Removed arrows appended to buttons and links. Text links are underlined instead and at least
+  24px tall.
+- Gallery tiles no longer scale or slide an arrow on hover; the border and shadow change remains.
+- The hero keeps the two-tone headline as the page's one expressive moment; the closing headline
+  is a single colour.
+- `FoundationFlow` takes `ordered={false}` for options that are not steps (motion preferences,
+  variant dimensions), which drops the numbers and arrows.
+- The component count moved from the hero's top row into the facts under the playground.
+
+The theme builder passed the same review with two changes: the arrow appended to the preview's
+"All tasks" button is gone, and the scheme summary and task meta use commas instead of middle-dot
+separators. Rendered contrast in the role swatches measured at least 4.5:1 for every label.

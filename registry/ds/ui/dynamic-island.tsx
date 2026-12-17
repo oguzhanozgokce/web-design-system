@@ -50,7 +50,7 @@ export const dynamicIslandStyles = tv({
     pill: [
       'group/island relative grid grid-cols-1 grid-rows-1 overflow-hidden rounded-[min(2.5rem,var(--radius-control))] text-on-surface select-none',
       'inset-ring inset-ring-outline-subtle forced-colors:border',
-      'transition-[scale,background-color] duration-[250ms,150ms] ease-[ease,var(--ease-out)]',
+      'transition-[scale,background-color] duration-[160ms,150ms] ease-out',
       'outline-offset-2 has-[>[data-slot=dynamic-island-toggle][data-focus-visible]]:outline-2 has-[>[data-slot=dynamic-island-toggle][data-focus-visible]]:outline-(color:--ds-island-focus)',
     ],
     toggle:

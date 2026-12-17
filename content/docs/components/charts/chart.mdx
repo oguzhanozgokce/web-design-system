@@ -254,4 +254,6 @@ Set `labels` locally or `<DSProvider labels={{ chart: { … } }}>` app-wide.
   name each series.
 - Charts grow in on first view and ease to new values. Under reduced motion they draw the final
   state at once, and `isAnimated={false}` turns motion off for one chart.
+- With `haptics` on `DSProvider`, touching a new category plays a short tick and a touch that
+  calls `onAction` plays a tap. See [Motion](/docs/foundations/motion#haptics).
 - In forced-colours mode the tooltip gets a border and the active ring uses `Highlight`.

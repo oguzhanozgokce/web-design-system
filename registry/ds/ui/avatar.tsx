@@ -220,7 +220,7 @@ export const avatarButtonStyles = tv({
       xl: '',
     },
     animated: {
-      true: 'transition-[scale] duration-250 ease-out data-[pressed]:scale-[0.96] motion-reduce:transition-none motion-reduce:data-[pressed]:scale-100',
+      true: 'transition-[scale] duration-160 ease-out data-[pressed]:scale-[0.96] motion-reduce:transition-none motion-reduce:data-[pressed]:scale-100',
       false: '',
     },
   },

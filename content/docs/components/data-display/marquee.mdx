@@ -1,0 +1,107 @@
+---
+title: Marquee
+description: A row that loops its content at a steady speed, pauses on hover, focus, press or a keyboard control, and becomes a still, scrollable row with reduced motion.
+---
+
+<ComponentPreview name="marquee-demo" align="stretch" />
+
+## Installation
+
+<InstallCommand name="marquee" />
+
+## Usage
+
+```tsx
+import { Marquee } from '@/components/ds/marquee';
+
+<Marquee>
+  <Logo name="Dashboards" />
+  <Logo name="Calendar" />
+  <Logo name="Messages" />
+</Marquee>;
+```
+
+Use it for a set of equal, glanceable things: supported tools, partner marks, short quotes. Each
+item should make sense on its own, because no one sees the whole row at once. Anything people must
+read or act on belongs in a static layout.
+
+Children render twice so the loop has no seam; the second copy is hidden from assistive technology
+and cannot take focus. Avoid `id` attributes inside the row. Short rows spread across the full
+width, so a few items never leave a gap.
+
+`speed` is in pixels per second, so a longer row takes longer to pass instead of moving faster.
+The default of 40 is slow enough to read a label as it passes.
+
+## Examples
+
+### Icons and logos
+
+Large marks read well without labels. Give each a visually hidden name, a wider `gap` and a muted
+colour that strengthens on hover. Two rows travelling in opposite directions fill a section
+without speeding either one up.
+
+<ComponentPreview name="marquee-icons" align="stretch" />
+
+Images work the same way. Give each a fixed size so the row measures correctly before they load:
+
+```tsx
+<Marquee gap={56}>
+  {partners.map((partner) => (
+    <img key={partner.id} src={partner.logo} alt={partner.name} width={64} height={64} />
+  ))}
+</Marquee>
+```
+
+### Direction, speed and cards
+
+`direction="end"` moves the row toward the end edge. Both directions mirror in right-to-left
+layouts. Cards need a fixed width and a smaller `gap`.
+
+<ComponentPreview name="marquee-cards" align="stretch" />
+
+### Controlled pause
+
+`isPaused` and `onPausedChange` connect the row to your own control, such as a visible pause
+button for a long-running page.
+
+```tsx
+const [isPaused, setPaused] = useState(false);
+
+<ToggleButton isSelected={isPaused} onChange={setPaused}>Pause</ToggleButton>
+<Marquee isPaused={isPaused} onPausedChange={setPaused}>{items}</Marquee>
+```
+
+## API
+
+| Prop             | Type                          | Default          |
+| ---------------- | ----------------------------- | ---------------- |
+| `children`       | `ReactNode`                   | required         |
+| `speed`          | `number` (pixels per second)  | `40`             |
+| `gap`            | `number` (pixels)             | `32`             |
+| `direction`      | `'start' \| 'end'`            | `'start'`        |
+| `pauseOnHover`   | `boolean`                     | `true`           |
+| `fade`           | `boolean`                     | `true`           |
+| `isPaused`       | `boolean`                     |                  |
+| `defaultPaused`  | `boolean`                     | `false`          |
+| `onPausedChange` | `(isPaused: boolean) => void` |                  |
+| `labels`         | `Partial<MarqueeLabels>`      | English defaults |
+| `className`      | `string`                      |                  |
+
+`defaultMarqueeLabels` exports `pause` ("Pause animation"). Override it through `labels` or
+`DSProvider`'s `marquee` namespace.
+
+The root is `data-slot="marquee"` with `data-direction` and `data-paused`. Inside are
+`marquee-control`, `marquee-viewport`, `marquee-content` and the hidden `marquee-repeat`. The edge
+fade width is `--ds-marquee-fade` (3rem).
+
+## Accessibility and motion
+
+- Content that moves for more than five seconds needs a way to stop it. The row pauses while the
+  pointer is over it, while it is pressed, and while a link or button inside it has keyboard
+  focus. The first tab stop is a "Pause animation" toggle that appears when focused.
+- With reduced or disabled motion on `DSProvider`, or the operating-system preference, nothing
+  moves: one copy renders in a focusable row that scrolls sideways, with no fade and no control.
+- The loop is a single `translate` animation at constant speed, so it stays off the main thread.
+  The keyframes ship inside the component as a React 19 hoisted `<style>`; a Content Security
+  Policy that blocks inline styles must allow `'unsafe-inline'` in `style-src`.
+- Keep one marquee in view at a time, and do not put the only copy of important information in it.

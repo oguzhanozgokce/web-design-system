@@ -32,7 +32,7 @@ import {
 import type { LabelTemplate } from '@/registry/ds/lib/labels';
 import { motionEasings, spatialSpring } from '@/registry/ds/lib/motion';
 import { cn, tv } from '@/registry/ds/lib/utils';
-import { useLabels, useMotionPreference } from '@/registry/ds/ui/ds-provider';
+import { useHaptics, useLabels, useMotionPreference } from '@/registry/ds/ui/ds-provider';
 
 export type ChartCategoricalColor =
   'chart-1' | 'chart-2' | 'chart-3' | 'chart-4' | 'chart-5' | 'chart-6' | 'chart-7' | 'chart-8';
@@ -500,6 +500,7 @@ export function useChartInteraction<T>({
   const plotRef = useRef<HTMLDivElement>(null);
   const host = useChartHost();
   const onHostChange = host?.onActivePointChange;
+  const haptic = useHaptics();
 
   const setActive = useCallback(
     (next: number | null) => {
@@ -538,9 +539,11 @@ export function useChartInteraction<T>({
   const pick = useCallback(
     (event: PointerEvent<HTMLDivElement>) => {
       const index = indexAt(event);
-      if (index !== null) setActive(index);
+      if (index === null) return;
+      if (event.pointerType === 'touch' && index !== activeIndex) haptic('selection');
+      setActive(index);
     },
-    [indexAt, setActive],
+    [activeIndex, haptic, indexAt, setActive],
   );
 
   const announce = useCallback(
@@ -616,7 +619,11 @@ export function useChartInteraction<T>({
         onClick: (event: MouseEvent<HTMLDivElement>) => {
           if (!onAction) return;
           const index = indexAt(event);
-          if (index !== null) onAction(model.point(index));
+          if (index === null) return;
+          if ((event.nativeEvent as globalThis.PointerEvent).pointerType === 'touch') {
+            haptic('impact');
+          }
+          onAction(model.point(index));
         },
         onKeyDown,
         onBlur: () => {

@@ -1,9 +1,10 @@
 'use client';
 
 import { MotionConfig } from 'motion/react';
-import { createContext, use, useMemo, type ReactNode } from 'react';
+import { createContext, use, useCallback, useMemo, type ReactNode } from 'react';
 import { I18nProvider, RouterProvider, useLocale } from 'react-aria-components';
 import { useMediaQuery } from '@/registry/ds/hooks/use-media-query';
+import { playHaptic, type HapticFeedback } from '@/registry/ds/lib/haptics';
 import { dsIcons, type DSIcons } from '@/registry/ds/lib/icons';
 import {
   formatLabel,
@@ -21,6 +22,7 @@ interface DSContextValue {
   icons: DSIcons;
   motion: MotionPreference;
   motionProfile: MotionProfile;
+  haptics: boolean;
 }
 
 const DSContext = createContext<DSContextValue>({
@@ -28,6 +30,7 @@ const DSContext = createContext<DSContextValue>({
   icons: dsIcons,
   motion: 'system',
   motionProfile: 'expressive',
+  haptics: false,
 });
 
 type RouterNavigate = (href: string, options?: unknown) => void;
@@ -40,6 +43,7 @@ export interface DSProviderProps {
   icons?: Partial<DSIcons>;
   motion?: MotionPreference;
   motionProfile?: MotionProfile;
+  haptics?: boolean;
   children: ReactNode;
 }
 
@@ -51,6 +55,7 @@ export function DSProvider({
   icons,
   motion = 'system',
   motionProfile = 'expressive',
+  haptics = false,
   children,
 }: DSProviderProps) {
   const value = useMemo<DSContextValue>(
@@ -59,8 +64,9 @@ export function DSProvider({
       icons: icons ? { ...dsIcons, ...icons } : dsIcons,
       motion,
       motionProfile,
+      haptics,
     }),
-    [labels, icons, motion, motionProfile],
+    [labels, icons, motion, motionProfile, haptics],
   );
 
   const content = (
@@ -124,4 +130,12 @@ export function useMotionPreference() {
     effectsEnabled: motion !== 'disabled',
     decorativeEnabled: spatial,
   };
+}
+
+export function useHaptics() {
+  const enabled = use(DSContext).haptics;
+  return useCallback(
+    (feedback: HapticFeedback = 'selection') => enabled && playHaptic(feedback),
+    [enabled],
+  );
 }

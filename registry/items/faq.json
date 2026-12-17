@@ -1,0 +1,8 @@
+{
+  "name": "faq",
+  "type": "registry:ui",
+  "title": "FAQ",
+  "description": "An editorial FAQ section with numbered questions, a moving active rail, a pointer-responsive illustration and split or centered layouts.",
+  "category": "layout",
+  "files": ["ui/faq.tsx"]
+}

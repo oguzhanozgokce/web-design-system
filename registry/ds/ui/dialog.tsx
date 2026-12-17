@@ -71,7 +71,7 @@ export const dialogStyles = tv({
     icon: 'flex size-10 shrink-0 items-center justify-center rounded-full [&_svg]:size-5',
     heading: 'flex min-w-0 flex-col gap-2 self-stretch',
     title: 'text-base font-semibold wrap-break-word text-on-surface',
-    description: 'text-sm text-on-surface-variant',
+    description: 'text-sm text-pretty text-on-surface-variant',
     action: 'flex shrink-0 items-center gap-1',
     close: 'data-[pressed]:scale-[0.93] motion-reduce:data-[pressed]:scale-100',
     body: [

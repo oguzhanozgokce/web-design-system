@@ -23,6 +23,21 @@ Licence snapshot reviewed in November 2026 against repository `LICENSE` files.
 Code adapted from an MIT source is recorded in the item's `credits` field in `registry/items/*.json`;
 `THIRD_PARTY_NOTICES.md` is generated from those fields.
 
+## Design guidance sources
+
+Reviewed in December 2026. These are agent skills and guidelines, not code. Their rules are
+restated in our own words in `web-style.md` and `.claude/skills/ds-design-review/SKILL.md`;
+no text is copied, and nothing is installed from them.
+
+| Source                                          | Licence                          | What it informed                                   |
+| ----------------------------------------------- | -------------------------------- | -------------------------------------------------- |
+| `emilkowalski/skills`, improve-animations       | MIT (LICENSE read)               | Press timing, entry scale, easing and frequency    |
+| `jakubkrehel/skills`, better-\* family          | MIT (LICENSE read)               | Grouping, concentric radii, type roles, contrast   |
+| `pbakaus/impeccable`                            | Apache-2.0 (README, not LICENSE) | Proximity, wrapping, motion bands, generic tells   |
+| `anthropics/skills`, frontend-design            | Apache-2.0 per directory listing | Generic-pattern list, one expressive moment        |
+| `vercel-labs/web-interface-guidelines`          | MIT per directory listing        | Review checklist for focus, forms, touch and copy  |
+| Android haptics principles, W3C Vibration API   | Documentation                    | Haptic durations and support                       |
+
 ## Focused studies
 
 - [Cookie consent](cookie-consent.md): notice choices and preference expansion.

@@ -1,0 +1,8 @@
+{
+  "name": "haptics",
+  "type": "registry:lib",
+  "title": "Haptics",
+  "description": "Short vibration patterns for touch selection and press feedback, with a rate limit and a silent fallback where the Vibration API is missing.",
+  "category": "foundations",
+  "files": ["lib/haptics.ts"]
+}

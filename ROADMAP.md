@@ -71,9 +71,9 @@ Historical references and proposals: `docs/research/wave-2-requests.md`.
 | Stepper (wizard steps)                                                              | navigation   | —                                      | ⬜     |
 | GridList (list with actions), Tree                                                  | data-display | GridList, Tree                         | ⬜     |
 | ReorderableList (outline/plain rows, accessible reordering, controlled order)       | data-display | GridList, useDragAndDrop, Motion       | ✅     |
-| Carousel                                                                            | layout       | scroll-snap                            | ⬜     |
+| Carousel (native scroll snap, paging buttons, indicators, labelled slides)          | layout       | scroll-snap, IconButton                | ✅     |
 | Timeline, DescriptionList                                                           | data-display | —                                      | ⬜     |
-| StatCard                                                                            | data-display | Card, RollingNumber, Sparkline         | ⬜     |
+| StatCard (rolling value, polarity-toned change, caption, sparkline)                 | data-display | Card, RollingNumber, Sparkline, Tag    | ✅     |
 | Chart, BarChart, LineChart, AreaChart, Sparkline, ChartCard (Bencho, BoardUI ideas) | charts       | hand-written SVG and HTML, lib/chart   | ✅     |
 | DynamicIsland, ActivityBars; the stats island is an example, not a prop             | feedback     | RAC Button, motion                     | ✅     |
 | CookieConsent (card, banner, compact; inline preferences and async confirmation)    | feedback     | Disclosure, Switch, Button             | ✅     |
@@ -89,7 +89,15 @@ and virtualised rows; keyboard sort shortcuts; a bottom-of-viewport selection ba
 
 ## Wave 3 — Motion and micro-interactions
 
-HoldToConfirmButton, SlideToConfirm, Marquee, SplitText / Typewriter / ShinyText / GradientText,
+✅ ExpandableCard — shared card-to-dialog transition, pointer lighting and full-screen mobile detail.
+
+✅ Marquee — constant-speed loop that pauses on hover, focus and a keyboard control, still under
+reduced motion.
+
+✅ HoldToConfirmButton — fills while held, drains on early release, confirms once with pending
+state for async actions.
+
+SlideToConfirm, SplitText / Typewriter / ShinyText / GradientText,
 SpotlightCard, ShineBorder / BorderBeam, MagneticButton, Reveal (`data-reveal`), ScrollProgress,
 LoadingIndicator (morphing shapes), DotGrid / GradientMesh / Aurora backgrounds, Confetti,
 ThemeToggle with view transitions, TiltCard, LiquidSwitch variant, UndoToast. DynamicIsland and the
@@ -97,9 +105,11 @@ rolling counter moved into wave 2.
 
 ## Wave 4 — Blocks and page templates
 
+✅ FAQ — split/centered section, numbered disclosures and interactive artwork.
+
 AppShell (sidebar + top bar), DashboardOverview, DataTablePage, SettingsPage, SignIn, SignUp,
 OtpVerification, ForgotPassword, AccountMenu, ActiveSessions, NotificationsPanel, SupportInbox,
-FeedbackForm, DeleteAccount, Pricing, Faq, Hero, FeatureGrid, Cta, Footer, EmptyStates,
+FeedbackForm, DeleteAccount, Pricing, Hero, FeatureGrid, Cta, Footer, EmptyStates,
 KanbanBoard, OnboardingSteps, LegalPage with table of contents.
 
 ## Wave 5 — Distribution

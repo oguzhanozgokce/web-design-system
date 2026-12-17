@@ -10,20 +10,30 @@ import {
 export interface FoundationFlowProps {
   caption: string;
   steps: { title: string; description: string; code?: string }[];
+  ordered?: boolean;
 }
 
-export function FoundationFlow({ caption, steps }: FoundationFlowProps) {
+export function FoundationFlow({ caption, steps, ordered = true }: FoundationFlowProps) {
+  const List = ordered ? 'ol' : 'ul';
   return (
     <figure className="not-prose my-8 overflow-hidden rounded-container border border-outline-subtle bg-surface-raised text-on-surface">
-      <ol className="flex flex-col gap-7 p-5 sm:flex-row sm:gap-6 sm:p-6">
+      <List
+        className={
+          ordered
+            ? 'flex flex-col gap-7 p-5 sm:flex-row sm:gap-6 sm:p-6'
+            : 'flex flex-col gap-5 p-5 sm:flex-row sm:gap-6 sm:p-6'
+        }
+      >
         {steps.map((step, index) => (
           <li key={step.title} className="relative min-w-0 flex-1">
-            <span
-              aria-hidden="true"
-              className="mb-4 flex size-7 items-center justify-center rounded-full bg-primary-soft font-mono text-xs text-on-primary-soft"
-            >
-              {String(index + 1).padStart(2, '0')}
-            </span>
+            {ordered ? (
+              <span
+                aria-hidden="true"
+                className="mb-4 flex size-7 items-center justify-center rounded-full bg-primary-soft font-mono text-xs text-on-primary-soft"
+              >
+                {String(index + 1).padStart(2, '0')}
+              </span>
+            ) : null}
             <p className="text-sm font-semibold">{step.title}</p>
             <p className="mt-1.5 text-sm leading-relaxed text-on-surface-variant">
               {step.description}
@@ -33,7 +43,7 @@ export function FoundationFlow({ caption, steps }: FoundationFlowProps) {
                 {step.code}
               </code>
             ) : null}
-            {index < steps.length - 1 ? (
+            {ordered && index < steps.length - 1 ? (
               <ArrowForwardIcon
                 aria-hidden="true"
                 className="absolute start-1 -bottom-6 size-4 rotate-90 text-on-surface-variant sm:start-auto sm:-end-5 sm:top-1.5 sm:bottom-auto sm:rotate-0 sm:rtl:rotate-180"
@@ -41,7 +51,7 @@ export function FoundationFlow({ caption, steps }: FoundationFlowProps) {
             ) : null}
           </li>
         ))}
-      </ol>
+      </List>
       <figcaption className="border-t border-outline-subtle bg-canvas px-5 py-3 text-xs leading-relaxed text-on-surface-variant sm:px-6">
         {caption}
       </figcaption>
