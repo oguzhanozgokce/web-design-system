@@ -393,9 +393,8 @@
 
 @utility transition-control {
   transition-property: scale, background-color, color, border-color, box-shadow, opacity;
-  transition-duration: 250ms, 100ms, 100ms, 100ms, 100ms, 150ms;
-  transition-timing-function:
-    ease, var(--ease-out), var(--ease-out), var(--ease-out), var(--ease-out), var(--ease-out);
+  transition-duration: 160ms, 100ms, 100ms, 100ms, 100ms, 150ms;
+  transition-timing-function: var(--ease-out);
 }
 
 @utility no-tap-highlight {

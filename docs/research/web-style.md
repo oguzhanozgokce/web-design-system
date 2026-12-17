@@ -98,7 +98,7 @@ that change or align use `tabular-digits`.
 
 | Motion | Timing |
 | --- | --- |
-| Control scale | 250ms `ease`; colour, border and shadow 100ms `ease-out` |
+| Control scale | 160ms `ease-out`; colour, border and shadow 100ms `ease-out` |
 | Popover/list/tooltip | 150ms enter, 100ms exit; transform and opacity |
 | Dialog | 250ms `ease-out-quad` enter from scale 1.05; 100ms exit to 0.95 |
 | Sheet/drawer | 250ms enter, 200ms exit, `ease-fluid` |
@@ -116,6 +116,8 @@ that change or align use `tabular-digits`.
 `ease-fluid` = `cubic-bezier(0.32, 0.72, 0, 1)`;
 `ease-out-quad` = `cubic-bezier(0.25, 0.46, 0.45, 0.94)`.
 Use shared motion helpers. Springs are for gestures that carry velocity.
+Nothing enters from `scale(0)`: small marks such as badges start at 0.9 with opacity 0, overlays
+at their documented scale.
 
 Chart rules: a chart animates its geometry once on first view and again when data changes; hover
 and focus change only opacity or colour and never move a mark. Reveal staggers stay capped so a
@@ -494,6 +496,12 @@ Settled by the owner on 2026-11-07:
     ring) keep `primary`, which is lighter in dark mode and stays readable on dark surfaces.
 12. **Tabs overflow**: scroll buttons at the ends.
 13. **FAB and avatar group**: follow the reference libraries, not Material.
+
+Settled by the owner on 2026-12-17:
+
+14. **Press timing**: the control scale takes 160ms `ease-out`, replacing 250ms `ease`, so press
+    feedback lands inside the 100–160ms range.
+15. **Entry scale**: no element enters from `scale(0)`; badges and file-list marks start at 0.9.
 
 
 ## Sidebar — 2026-11-08
