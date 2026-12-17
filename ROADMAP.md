@@ -80,6 +80,7 @@ Historical references and proposals: `docs/research/wave-2-requests.md`.
 | NotFound (animated missing-page state, catalogue 404)                               | feedback     | EmptyState, ButtonLink                 | ✅     |
 | Lightbox (thumbnails, fit/zoom, native pan, image retry)                            | overlays     | Dialog, Tabs, IconButton               | ✅     |
 | FunnelChart (stage flow, conversion rates, shared card/table)                       | charts       | ChartCard, own SVG geometry            | ✅     |
+| DonutChart (proportional ring, centre readout, legend, shared card/table)           | charts       | ChartCard, own SVG geometry            | ✅     |
 | Meter                                                                               | feedback     | Meter                                  | ⬜     |
 | SplitButton                                                                         | actions      | Button + Menu                          | ⬜     |
 | Form (validation, sections, actions)                                                | inputs       | Form                                   | ⬜     |

@@ -474,6 +474,14 @@ icon and 16px text sits above a Menu with 8px padding; its bottom hairline turns
 field has keyboard focus. A 12px hint row with small Kbd keys closes the surface and is hidden on
 touch. Only the Dialog entrance animates; filtering is instant.
 
+### 2.54 Donut chart
+
+A ring 112, 160 or 208px across with a 14% stroke and a 1% gap between segments, categorical by
+default. The centre holds the total at 24px semibold with a 12px label, and swaps to the active
+segment. The legend sits beside it, wrapping below when narrow, with a 10px swatch, the label and
+the share. Emphasis follows the funnel rule: 38% opacity for the rest, 150ms to dim and 250ms to
+restore. The ring draws in once over 700ms on `ease-fluid`.
+
 ## 3. Variant API for actions and the rest of the library
 
 Use `variant` for treatment, `tone` for semantic intent and `size` for density. Shared vocabulary:

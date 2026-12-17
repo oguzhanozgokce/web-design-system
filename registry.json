@@ -760,6 +760,39 @@
       ]
     },
     {
+      "name": "donut-chart",
+      "type": "registry:ui",
+      "title": "Donut Chart",
+      "description": "A ring of proportional segments that draws in, emphasises the hovered or focused segment and shows its value in the centre, with a legend and an accessible data table.",
+      "categories": [
+        "charts"
+      ],
+      "dependencies": [
+        "react-aria-components"
+      ],
+      "registryDependencies": [
+        "@ds/chart",
+        "@ds/ds-provider",
+        "@ds/labels",
+        "@ds/license",
+        "@ds/motion",
+        "@ds/use-controllable-state",
+        "@ds/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ds/ui/donut-chart.tsx",
+          "type": "registry:ui",
+          "target": "@ui/donut-chart.tsx"
+        },
+        {
+          "path": "registry/ds/lib/donut-chart.ts",
+          "type": "registry:lib",
+          "target": "@lib/donut-chart.ts"
+        }
+      ]
+    },
+    {
       "name": "ds-provider",
       "type": "registry:ui",
       "title": "DSProvider",
