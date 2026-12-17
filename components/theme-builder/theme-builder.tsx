@@ -52,7 +52,12 @@ export function ThemeBuilder({ initialSchemes }: { initialSchemes: SchemeSet }) 
     style === defaultSettings.style &&
     contrast === defaultSettings.contrast &&
     mode === defaultSettings.mode;
-  const summary = `${formatSeed(palette.seed)} · ${paletteStyleName(palette.style)} · ${contrastName(contrast)} contrast · ${isDark ? 'Dark' : 'Light'}`;
+  const summary = [
+    formatSeed(palette.seed),
+    paletteStyleName(palette.style),
+    `${contrastName(contrast)} contrast`,
+    isDark ? 'Dark' : 'Light',
+  ].join(', ');
 
   function changeSeedText(text: string) {
     setSeedText(text);

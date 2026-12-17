@@ -2,7 +2,7 @@
 
 import { useMemo, useState, type ReactNode } from 'react';
 import { useLocale } from 'react-aria-components';
-import { AddIcon, ArrowForwardIcon, TrendingDownIcon } from '@/registry/ds/lib/icons';
+import { AddIcon, TrendingDownIcon } from '@/registry/ds/lib/icons';
 import { Avatar } from '@/registry/ds/ui/avatar';
 import { Banner } from '@/registry/ds/ui/banner';
 import { Button } from '@/registry/ds/ui/button';
@@ -138,7 +138,7 @@ function TaskList({ items }: { items: Task[] }) {
           <span className="flex min-w-0 flex-1 flex-col">
             <span className="truncate text-sm font-medium text-on-surface">{task.title}</span>
             <span className="truncate text-xs text-on-surface-variant">
-              {task.project} · due {format.day.format(task.due)}
+              {task.project}, due {format.day.format(task.due)}
             </span>
           </span>
           <StatusPill status={task.status} />
@@ -222,11 +222,7 @@ function OverviewPanel() {
             <TaskList items={recent} />
           </CardContent>
           <CardFooter>
-            <Button
-              variant="soft"
-              size="sm"
-              endIcon={<ArrowForwardIcon className="rtl:-scale-x-100" />}
-            >
+            <Button variant="soft" size="sm">
               All tasks
             </Button>
           </CardFooter>

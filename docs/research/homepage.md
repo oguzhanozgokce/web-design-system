@@ -55,3 +55,7 @@ Reviewed against `.claude/skills/ds-design-review/SKILL.md` at 1280px and 375px,
 - `FoundationFlow` takes `ordered={false}` for options that are not steps (motion preferences,
   variant dimensions), which drops the numbers and arrows.
 - The component count moved from the hero's top row into the facts under the playground.
+
+The theme builder passed the same review with two changes: the arrow appended to the preview's
+"All tasks" button is gone, and the scheme summary and task meta use commas instead of middle-dot
+separators. Rendered contrast in the role swatches measured at least 4.5:1 for every label.
