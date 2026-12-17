@@ -91,7 +91,10 @@ and virtualised rows; keyboard sort shortcuts; a bottom-of-viewport selection ba
 
 ✅ ExpandableCard — shared card-to-dialog transition, pointer lighting and full-screen mobile detail.
 
-HoldToConfirmButton, SlideToConfirm, Marquee, SplitText / Typewriter / ShinyText / GradientText,
+✅ Marquee — constant-speed loop that pauses on hover, focus and a keyboard control, still under
+reduced motion.
+
+HoldToConfirmButton, SlideToConfirm, SplitText / Typewriter / ShinyText / GradientText,
 SpotlightCard, ShineBorder / BorderBeam, MagneticButton, Reveal (`data-reveal`), ScrollProgress,
 LoadingIndicator (morphing shapes), DotGrid / GradientMesh / Aurora backgrounds, Confetti,
 ThemeToggle with view transitions, TiltCard, LiquidSwitch variant, UndoToast. DynamicIsland and the

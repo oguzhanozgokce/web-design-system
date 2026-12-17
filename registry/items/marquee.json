@@ -1,0 +1,8 @@
+{
+  "name": "marquee",
+  "type": "registry:ui",
+  "title": "Marquee",
+  "description": "A row that loops its content at a steady speed, pauses on hover, focus, press or a keyboard control, and becomes a still, scrollable row with reduced motion.",
+  "category": "data-display",
+  "files": ["ui/marquee.tsx"]
+}

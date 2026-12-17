@@ -31,6 +31,7 @@ import { Banner } from '@/registry/ds/ui/banner';
 import { Breadcrumb, Breadcrumbs } from '@/registry/ds/ui/breadcrumbs';
 import { CookieConsent } from '@/registry/ds/ui/cookie-consent';
 import { FunnelChart } from '@/registry/ds/ui/funnel-chart';
+import { Marquee } from '@/registry/ds/ui/marquee';
 import { NotFound } from '@/registry/ds/ui/not-found';
 import { BarChart } from '@/registry/ds/ui/bar-chart';
 import { Button } from '@/registry/ds/ui/button';
@@ -285,6 +286,18 @@ export const galleryPreviews: Record<string, () => ReactNode> = {
         ))}
       </div>
     </div>
+  ),
+  marquee: () => (
+    <Marquee gap={24} className="w-64">
+      {['Dashboards', 'Calendar', 'Messages', 'Files', 'Reports'].map((label) => (
+        <span
+          key={label}
+          className="rounded-control bg-neutral-soft px-3 py-1.5 text-xs font-medium whitespace-nowrap text-on-surface"
+        >
+          {label}
+        </span>
+      ))}
+    </Marquee>
   ),
   'funnel-chart': () => (
     <div className="w-full px-2">

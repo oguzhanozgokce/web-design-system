@@ -433,6 +433,12 @@ motion is immediate. Original design informed by [HeroUI FAQ layout](https://her
 [EasyUI FAQ](https://easyui.site/components/faq) and [Astryx surfaces](https://astryx.atmeta.com/components);
 no reference source copied.
 
+### 2.48 Marquee
+
+One row of equal items looping at a constant 40px per second (`linear`), never faster for longer
+content. Edges fade over 48px. It pauses on hover, press, focus inside and a focus-revealed toggle;
+reduced motion shows one still, scrollable copy. Use it for glanceable sets only, one per view.
+
 ## 3. Variant API for actions and the rest of the library
 
 Use `variant` for treatment, `tone` for semantic intent and `size` for density. Shared vocabulary:
