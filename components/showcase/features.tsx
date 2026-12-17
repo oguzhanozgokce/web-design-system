@@ -1,9 +1,4 @@
-import {
-  ArrowForwardIcon,
-  DescriptionIcon,
-  CheckCircleIcon,
-  PaletteIcon,
-} from '@/registry/ds/lib/icons';
+import { DescriptionIcon, CheckCircleIcon, PaletteIcon } from '@/registry/ds/lib/icons';
 import { PreviewThemeScope } from '@/components/showcase/preview-theme';
 
 const principles = [
@@ -36,10 +31,7 @@ export function Features() {
       <div className="grid gap-10 md:grid-cols-3 md:gap-8">
         {principles.map(({ icon: Icon, ...item }, index) => (
           <div key={item.title} className="flex flex-col items-start">
-            <div className="mb-5 flex w-full items-center justify-between">
-              <Icon className="text-2xl text-on-surface-variant" />
-              <span className="font-mono text-xs text-on-surface-variant">0{index + 1}</span>
-            </div>
+            <Icon className="mb-5 text-2xl text-on-surface-variant" />
             <h2 className="text-base font-semibold tracking-tight">{item.title}</h2>
             <p className="mt-3 mb-5 max-w-sm flex-1 text-sm leading-relaxed text-on-surface-variant">
               {item.body}
@@ -60,10 +52,9 @@ export function Features() {
             ) : null}
             <a
               href={item.href}
-              className="inline-flex items-center gap-2 rounded-sm text-sm font-medium underline-offset-4 focus-ring hover:underline"
+              className="inline-flex items-center rounded-sm py-1 text-sm font-medium underline decoration-outline-variant underline-offset-4 focus-ring transition-colors duration-100 ease-out hover:decoration-current"
             >
               {item.link}
-              <ArrowForwardIcon className="rtl:-scale-x-100" />
             </a>
           </div>
         ))}

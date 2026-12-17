@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { ArrowForwardIcon } from '@/registry/ds/lib/icons';
 import { ButtonLink } from '@/registry/ds/ui/button';
 import { CopyButton } from '@/registry/ds/ui/copy-button';
 import { BrandMark } from '@/components/brand-mark';
@@ -33,7 +32,6 @@ export default async function HomePage() {
           className="home-width scroll-mt-20 border-t border-outline-subtle py-14 sm:py-20"
         >
           <SectionHeading
-            eyebrow="02 / THE COLLECTION"
             title={
               <>
                 Small parts.
@@ -52,27 +50,18 @@ export default async function HomePage() {
         >
           <div className="home-width grid gap-10 py-14 sm:py-20 lg:grid-cols-2 lg:gap-20">
             <div>
-              <p className="mb-6 font-mono text-xs tracking-wide text-on-surface-variant">
-                03 / MAKE SOMETHING YOURS
-              </p>
               <h2
                 id="start-building-title"
-                className="text-5xl leading-[1.05] font-medium tracking-[-0.045em] sm:text-6xl"
+                className="text-5xl leading-[1.05] font-medium tracking-[-0.045em] text-balance sm:text-6xl"
               >
                 Your next idea.
-                <br />
-                <span className="text-on-surface-variant">A good place to start.</span>
+                <br />A good place to start.
               </h2>
               <p className="mt-6 max-w-sm text-base leading-relaxed text-on-surface-variant">
                 Start with a colour. Pick a component. Take it somewhere we haven’t thought of.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <ButtonLink
-                  href="/theme"
-                  endIcon={<ArrowForwardIcon className="rtl:-scale-x-100" />}
-                >
-                  Create your theme
-                </ButtonLink>
+                <ButtonLink href="/theme">Create your theme</ButtonLink>
                 <ButtonLink href="/docs/foundations/installation" variant="outline">
                   Installation guide
                 </ButtonLink>
@@ -80,7 +69,7 @@ export default async function HomePage() {
             </div>
             <div className="min-w-0 self-center overflow-clip rounded-overlay border border-outline-subtle bg-canvas">
               <div className="flex items-center justify-between border-b border-outline-subtle px-5 py-3 text-xs text-on-surface-variant">
-                <span className="font-mono">TERMINAL</span>
+                <span className="font-medium text-on-surface">Terminal</span>
                 <span>Your project, your source</span>
               </div>
               <div className="p-5 sm:p-6">
@@ -153,7 +142,7 @@ export default async function HomePage() {
                 <Link
                   key={label}
                   href={href}
-                  className="rounded-sm underline-offset-4 focus-ring hover:underline"
+                  className="rounded-sm py-1 underline-offset-4 focus-ring hover:underline"
                 >
                   {label}
                 </Link>

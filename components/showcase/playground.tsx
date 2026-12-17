@@ -1,12 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import {
-  ArrowForwardIcon,
-  CheckCircleIcon,
-  DescriptionIcon,
-  FolderIcon,
-} from '@/registry/ds/lib/icons';
+import { CheckCircleIcon, DescriptionIcon, FolderIcon } from '@/registry/ds/lib/icons';
 import { Avatar, AvatarGroup } from '@/registry/ds/ui/avatar';
 import { AreaChart } from '@/registry/ds/ui/area-chart';
 import { ButtonLink } from '@/registry/ds/ui/button';
@@ -194,7 +189,6 @@ function Workspace() {
                   href="/docs/components/layout/card#onboarding-checklist"
                   variant="ghost"
                   size="sm"
-                  endIcon={<ArrowForwardIcon className="rtl:-scale-x-100" />}
                   className="-ms-3"
                 >
                   View this pattern
@@ -250,7 +244,7 @@ function Workspace() {
                 size="sm"
                 className="-ms-3 mt-4"
               >
-                Explore motion <span aria-hidden>↗</span>
+                Explore motion
               </ButtonLink>
             </div>
           </div>
@@ -264,9 +258,7 @@ export function Playground() {
   return (
     <div>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <p className="font-mono text-xs tracking-wide text-on-surface-variant">
-          01 / THE PLAYGROUND
-        </p>
+        <p className="text-sm font-medium text-on-surface">Try it</p>
         <div className="flex flex-wrap items-center gap-3">
           <span className="text-xs text-on-surface-variant">Make it your colour</span>
           <PreviewThemePicker size="sm" />
