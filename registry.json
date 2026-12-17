@@ -709,7 +709,7 @@
       "name": "ds-provider",
       "type": "registry:ui",
       "title": "DSProvider",
-      "description": "Supplies locale, client-side routing, label overrides, icons and the motion preference to every component.",
+      "description": "Supplies locale, client-side routing, label overrides, icons, the motion preference and opt-in haptics to every component.",
       "categories": [
         "foundations"
       ],
@@ -718,6 +718,7 @@
         "react-aria-components"
       ],
       "registryDependencies": [
+        "@ds/haptics",
         "@ds/icons",
         "@ds/labels",
         "@ds/license",
@@ -1118,6 +1119,25 @@
           "path": "registry/ds/lib/funnel-chart.ts",
           "type": "registry:lib",
           "target": "@lib/funnel-chart.ts"
+        }
+      ]
+    },
+    {
+      "name": "haptics",
+      "type": "registry:lib",
+      "title": "Haptics",
+      "description": "Short vibration patterns for touch selection and press feedback, with a rate limit and a silent fallback where the Vibration API is missing.",
+      "categories": [
+        "foundations"
+      ],
+      "registryDependencies": [
+        "@ds/license"
+      ],
+      "files": [
+        {
+          "path": "registry/ds/lib/haptics.ts",
+          "type": "registry:lib",
+          "target": "@lib/haptics.ts"
         }
       ]
     },

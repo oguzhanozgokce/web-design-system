@@ -112,6 +112,10 @@ Use weights 400/500/600 and zero letter spacing at 16px and below. Material type
 Use shared motion helpers. Springs are for gestures that carry velocity.
 `DSProvider` reduced motion removes spatial changes; disabled motion is immediate. Preserve OS preferences.
 
+Haptics are opt-in through `DSProvider` and touch-only: 8ms for a selection change, 15ms for a
+pressed action, never longer than 40ms and at most one selection tick per 60ms. Each one pairs
+with a visible change; hover, focus, keyboard and page load never vibrate.
+
 ### 1.9 Neutral surfaces and sparing accent
 
 Page: `canvas`; cards/fields: `surface-raised`; overlays: `surface-overlay`.

@@ -95,6 +95,8 @@ End jump to the ends and Escape clears the emphasis. Each key move announces the
 and its rates; leaving the region clears it. Pointer hits are whole stage columns, so moving
 across the ribbon never passes through an unemphasised gap.
 
+With `haptics` on `DSProvider`, touching a new stage plays a short tick.
+
 Dimming is an opacity change on the other segments: 150ms to dim and 250ms to restore, with no
 movement, so it stays under reduced motion. Disabled motion makes it immediate. The ribbon enters
 once with a short tween; reduced motion removes its scaling and disabled motion removes the fade

@@ -40,6 +40,24 @@ Place the provider around a flow-content region, not directly inside a table, li
 `ease-fluid` is `cubic-bezier(0.32, 0.72, 0, 1)`;
 `ease-out-quad` is `cubic-bezier(0.25, 0.46, 0.45, 0.94)`.
 
+## Haptics
+
+Touch feedback is off by default. Turn it on for the whole app, usually from a user setting:
+
+```tsx
+<DSProvider haptics>{children}</DSProvider>
+```
+
+Charts then play an 8ms tick each time a finger moves onto a new category or funnel stage, and a
+15ms tap when a touch calls `onAction`. Mouse, pen and keyboard input never vibrate, and every
+tick accompanies a visible change. Selection ticks are limited to one per 60ms.
+
+This uses the Vibration API, which Chrome on Android supports. Safari, including on iOS, and
+Firefox do not, so treat it as an enhancement: nothing happens there and nothing breaks. There is
+no operating-system preference a page can read for haptics, which is why the provider asks you to
+opt in. For your own touch interactions, call `useHaptics()` from the provider, or `playHaptic()`
+from `@/lib/ds/haptics` outside React.
+
 ## Build on the shared motion
 
 - Use `transition-control` for control states.

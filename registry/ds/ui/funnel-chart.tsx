@@ -26,7 +26,7 @@ import {
   type ChartPalette,
   type ChartView,
 } from '@/registry/ds/ui/chart';
-import { useLabels, useMotionPreference } from '@/registry/ds/ui/ds-provider';
+import { useHaptics, useLabels, useMotionPreference } from '@/registry/ds/ui/ds-provider';
 
 export interface FunnelStage {
   id: string;
@@ -147,6 +147,7 @@ export function FunnelChart({
   const [message, setMessage] = useState('');
   const stagesRef = useRef<HTMLOListElement>(null);
   const isReversed = direction === 'rtl';
+  const haptic = useHaptics();
 
   const pick = (event: PointerEvent<HTMLDivElement>) => {
     const rect = event.currentTarget.getBoundingClientRect();
@@ -154,7 +155,9 @@ export function FunnelChart({
     let fraction = (event.clientX - rect.left) / rect.width;
     if (isReversed) fraction = 1 - fraction;
     fraction = Math.min(1, Math.max(0, fraction));
-    setActive(Math.min(stages.length - 1, Math.floor(fraction * stages.length)));
+    const index = Math.min(stages.length - 1, Math.floor(fraction * stages.length));
+    if (event.pointerType === 'touch' && index !== activeIndex) haptic('selection');
+    setActive(index);
   };
 
   const describeStage = (index: number) => {
