@@ -6,6 +6,7 @@ import {
   useState,
   type ComponentProps,
   type KeyboardEvent,
+  type MouseEvent,
   type PointerEvent,
 } from 'react';
 import { motion } from 'motion/react';
@@ -33,6 +34,14 @@ export interface FunnelStage {
   label: string;
   value: number;
   color?: ChartColor;
+}
+
+export interface FunnelPoint {
+  index: number;
+  stage: FunnelStage;
+  value: number | null;
+  previousRate: number | null;
+  firstRate: number | null;
 }
 
 export interface FunnelChartLabels {
@@ -94,6 +103,7 @@ export interface FunnelChartProps extends Omit<ComponentProps<'div'>, 'children'
   activeIndex?: number | null;
   defaultActiveIndex?: number | null;
   onActiveIndexChange?: (index: number | null) => void;
+  onAction?: (point: FunnelPoint) => void;
   labels?: Partial<FunnelChartLabels>;
   valueFormatOptions?: Intl.NumberFormatOptions;
 }
@@ -106,6 +116,7 @@ export function FunnelChart({
   activeIndex: activeIndexProp,
   defaultActiveIndex = null,
   onActiveIndexChange,
+  onAction,
   labels,
   valueFormatOptions,
   className,
@@ -149,15 +160,25 @@ export function FunnelChart({
   const isReversed = direction === 'rtl';
   const haptic = useHaptics();
 
-  const pick = (event: PointerEvent<HTMLDivElement>) => {
+  const indexAt = (event: MouseEvent<HTMLDivElement>) => {
     const rect = event.currentTarget.getBoundingClientRect();
-    if (!rect.width) return;
+    if (!rect.width) return null;
     let fraction = (event.clientX - rect.left) / rect.width;
     if (isReversed) fraction = 1 - fraction;
     fraction = Math.min(1, Math.max(0, fraction));
-    const index = Math.min(stages.length - 1, Math.floor(fraction * stages.length));
+    return Math.min(stages.length - 1, Math.floor(fraction * stages.length));
+  };
+
+  const pick = (event: PointerEvent<HTMLDivElement>) => {
+    const index = indexAt(event);
+    if (index === null) return;
     if (event.pointerType === 'touch' && index !== activeIndex) haptic('selection');
     setActive(index);
+  };
+
+  const pointAt = (index: number): FunnelPoint => {
+    const { value, previousRate, firstRate } = metrics[index];
+    return { index, stage: stages[index], value, previousRate, firstRate };
   };
 
   const describeStage = (index: number) => {
@@ -193,6 +214,12 @@ export function FunnelChart({
         if (activeIndex === null) return;
         next = null;
         break;
+      case 'Enter':
+      case ' ':
+        if (activeIndex === null || !onAction) return;
+        event.preventDefault();
+        onAction(pointAt(activeIndex));
+        return;
       default:
         return;
     }
@@ -241,6 +268,21 @@ export function FunnelChart({
               <div
                 style={{ minWidth: stages.length * 104 }}
                 aria-hidden="true"
+                className={onAction ? 'cursor-pointer' : undefined}
+                onClick={
+                  onAction
+                    ? (event) => {
+                        const index = indexAt(event);
+                        if (index === null) return;
+                        if (
+                          (event.nativeEvent as globalThis.PointerEvent).pointerType === 'touch'
+                        ) {
+                          haptic('impact');
+                        }
+                        onAction(pointAt(index));
+                      }
+                    : undefined
+                }
                 onPointerDown={pick}
                 onPointerMove={(event) => {
                   if (event.pointerType === 'mouse') pick(event);

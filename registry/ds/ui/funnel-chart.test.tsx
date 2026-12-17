@@ -107,6 +107,30 @@ describe('FunnelChart', () => {
       .toBe(1);
   });
 
+  it('calls onAction for a pressed stage or Enter on the active one', async () => {
+    const onAction = vi.fn();
+    const screen = await renderWithDS(
+      <div style={{ width: 600 }}>
+        <FunnelChart aria-label="Activation" stages={stages} onAction={onAction} />
+      </div>,
+    );
+    const flow = screen.container.querySelector<HTMLElement>('[data-slot="funnel-flow"]')!;
+    const box = flow.getBoundingClientRect();
+    await page.elementLocator(flow).click({ position: { x: box.width * 0.9, y: box.height / 2 } });
+    expect(onAction).toHaveBeenLastCalledWith({
+      index: 2,
+      stage: stages[2],
+      value: 35,
+      previousRate: 0.5,
+      firstRate: 0.35,
+    });
+    await userEvent.keyboard('{Home}{Enter}');
+    expect(onAction).toHaveBeenLastCalledWith(
+      expect.objectContaining({ index: 0, stage: stages[0] }),
+    );
+    expect(onAction).toHaveBeenCalledTimes(2);
+  });
+
   it('is accessible in chart and table views across light, dark and RTL', async () => {
     for (const options of [{}, { dark: true }, { locale: 'ar' }]) {
       const screen = await renderWithDS(

@@ -35,6 +35,9 @@ Pointing at a stage keeps it at full strength, dims the rest of the ribbon and m
 A tap does the same on touch screens, and the arrow keys move the emphasis once the flow has
 focus. Read or control it with `activeIndex`, `defaultActiveIndex` and `onActiveIndexChange`.
 
+`onAction` makes the stages pressable: a click, a tap, or Enter and Space on the active stage
+call it with one `FunnelPoint`. Use it to filter a list or open the people in that step.
+
 The chart inherits the card's accessible title, description and table view. Period changes belong
 to ChartCard and the application; FunnelChart only renders the supplied stages. Standalone charts
 accept an accessible name and an explicit `view`.
@@ -72,12 +75,15 @@ visible, including rates above 100%; they are not silently clamped to a decreasi
 | `activeIndex`                                       | `number \| null`                  |                        |
 | `defaultActiveIndex`                                | `number \| null`                  | `null`                 |
 | `onActiveIndexChange`                               | `(index: number \| null) => void` |                        |
+| `onAction`                                          | `(point: FunnelPoint) => void`    |                        |
 | `valueFormatOptions`                                | `Intl.NumberFormatOptions`        | locale default         |
 | `labels`                                            | `Partial<FunnelChartLabels>`      | English defaults       |
 | `aria-label`, `aria-labelledby`, `aria-describedby` | `string`                          | inherited from card    |
 | `className`                                         | `string`                          |                        |
 
 `FunnelStage` has a unique `id`, a `label`, a numeric `value` and optional `ChartColor`.
+`FunnelPoint` is what `onAction` receives: `index`, the `stage`, its validated `value` and the
+`previousRate` and `firstRate` fractions, each `null` when unavailable.
 `defaultFunnelChartLabels` exports `title`, `flow`, `stage`, `count`, `previous`, `first`, `overall`,
 `unavailable`, `empty` and the `stageAnnouncement` and `rateValue` templates. Override through `labels` or `DSProvider`'s `funnelChart` namespace.
 Counts and percentages follow the provider locale.
@@ -91,11 +97,12 @@ parts reuse the shared Chart slots.
 
 A named table communicates every count and rate without relying on colour, hovering or the
 ribbon. The flow region takes focus: Left and Right move between stages, mirrored in RTL, Home and
-End jump to the ends and Escape clears the emphasis. Each key move announces the stage, its count
+End jump to the ends, Escape clears the emphasis, and Enter or Space calls `onAction`. Each key move announces the stage, its count
 and its rates; leaving the region clears it. Pointer hits are whole stage columns, so moving
 across the ribbon never passes through an unemphasised gap.
 
-With `haptics` on `DSProvider`, touching a new stage plays a short tick.
+With `haptics` on `DSProvider`, touching a new stage plays a short tick and a touch that calls
+`onAction` plays a tap.
 
 Dimming is an opacity change on the other segments: 150ms to dim and 250ms to restore, with no
 movement, so it stays under reduced motion. Disabled motion makes it immediate. The ribbon enters
