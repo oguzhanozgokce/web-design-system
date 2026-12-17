@@ -1,0 +1,8 @@
+{
+  "name": "carousel",
+  "type": "registry:ui",
+  "title": "Carousel",
+  "description": "A row of slides on native scrolling and scroll snap, with previous and next buttons, page indicators and slides labelled by position.",
+  "category": "layout",
+  "files": ["ui/carousel.tsx"]
+}

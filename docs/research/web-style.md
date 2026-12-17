@@ -453,6 +453,13 @@ value with tight tracking and tabular digits, then a soft change tag with its ca
 optional 96×32px sparkline at the end edge. Success and error tones follow polarity, never raw
 direction. One metric per card; equal cards sit in a grid, not nested in another card.
 
+### 2.51 Carousel
+
+A native scroll row with start-edge snapping and a 16px gap. Below it, 6px page dots in 24px
+targets sit at the start and two small outline icon buttons at the end; the current dot widens to
+16px in the surface text role. Buttons scroll smoothly, or jump under reduced motion. No autoplay
+and no controls over the content. Show part of the next slide so the row reads as scrollable.
+
 ## 3. Variant API for actions and the rest of the library
 
 Use `variant` for treatment, `tone` for semantic intent and `size` for density. Shared vocabulary:

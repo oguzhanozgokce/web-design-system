@@ -71,7 +71,7 @@ Historical references and proposals: `docs/research/wave-2-requests.md`.
 | Stepper (wizard steps)                                                              | navigation   | —                                      | ⬜     |
 | GridList (list with actions), Tree                                                  | data-display | GridList, Tree                         | ⬜     |
 | ReorderableList (outline/plain rows, accessible reordering, controlled order)       | data-display | GridList, useDragAndDrop, Motion       | ✅     |
-| Carousel                                                                            | layout       | scroll-snap                            | ⬜     |
+| Carousel (native scroll snap, paging buttons, indicators, labelled slides)          | layout       | scroll-snap, IconButton                | ✅     |
 | Timeline, DescriptionList                                                           | data-display | —                                      | ⬜     |
 | StatCard (rolling value, polarity-toned change, caption, sparkline)                 | data-display | Card, RollingNumber, Sparkline, Tag    | ✅     |
 | Chart, BarChart, LineChart, AreaChart, Sparkline, ChartCard (Bencho, BoardUI ideas) | charts       | hand-written SVG and HTML, lib/chart   | ✅     |

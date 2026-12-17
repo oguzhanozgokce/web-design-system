@@ -39,6 +39,7 @@ import { BarChart } from '@/registry/ds/ui/bar-chart';
 import { Button } from '@/registry/ds/ui/button';
 import { ButtonGroup } from '@/registry/ds/ui/button-group';
 import { Card, CardContent, CardFooter, CardHeader } from '@/registry/ds/ui/card';
+import { Carousel } from '@/registry/ds/ui/carousel';
 import { ChartLegend, ChartTooltip, type ChartSeries } from '@/registry/ds/ui/chart';
 import { ChartCard } from '@/registry/ds/ui/chart-card';
 import { Checkbox } from '@/registry/ds/ui/checkbox';
@@ -301,6 +302,18 @@ export const galleryPreviews: Record<string, () => ReactNode> = {
       caption="vs last week"
       trend={[980, 1120, 1060, 1290, 1410, 1380, 1545]}
     />
+  ),
+  carousel: () => (
+    <Carousel aria-label="Highlights" className="w-64" gap={8} slideClassName="basis-3/4">
+      {['Dashboards', 'Reports', 'Files'].map((label) => (
+        <div
+          key={label}
+          className="rounded-item bg-neutral-soft px-4 py-6 text-sm font-medium text-on-surface"
+        >
+          {label}
+        </div>
+      ))}
+    </Carousel>
   ),
   marquee: () => (
     <Marquee gap={24} className="w-64">

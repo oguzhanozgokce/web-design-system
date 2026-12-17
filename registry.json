@@ -288,6 +288,32 @@
       ]
     },
     {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "A row of slides on native scrolling and scroll snap, with previous and next buttons, page indicators and slides labelled by position.",
+      "categories": [
+        "layout"
+      ],
+      "dependencies": [
+        "react-aria-components"
+      ],
+      "registryDependencies": [
+        "@ds/ds-provider",
+        "@ds/icon-button",
+        "@ds/labels",
+        "@ds/license",
+        "@ds/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ds/ui/carousel.tsx",
+          "type": "registry:ui",
+          "target": "@ui/carousel.tsx"
+        }
+      ]
+    },
+    {
       "name": "chart-card",
       "type": "registry:ui",
       "title": "Chart Card",
