@@ -91,6 +91,8 @@ Dark shadows include a subtle rim. Exact layer values are maintained in `registr
 | Display | `text-4xl` through `text-6xl font-semibold tracking-tight` |
 
 Use weights 400/500/600 and zero letter spacing at 16px and below. Material type utilities are retired.
+Display and centred titles use `text-balance`; multi-line descriptions use `text-pretty`. Numbers
+that change or align use `tabular-digits`.
 
 ### 1.8 Motion
 

@@ -70,7 +70,7 @@ export const cookieConsentStyles = tv({
     icon: 'grid size-11 shrink-0 place-items-center rounded-full bg-neutral-soft text-on-surface [&_svg]:size-6',
     copy: 'flex min-w-0 flex-1 flex-col gap-1',
     title: 'text-base leading-6 font-semibold wrap-anywhere',
-    description: 'text-sm leading-relaxed text-on-surface-variant wrap-anywhere',
+    description: 'text-sm leading-relaxed text-pretty text-on-surface-variant wrap-anywhere',
     policy: 'self-start text-xs leading-5',
     panel: 'col-span-full h-(--disclosure-panel-height) overflow-clip aria-hidden:opacity-0',
     categories:

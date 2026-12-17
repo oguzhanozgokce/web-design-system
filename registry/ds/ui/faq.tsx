@@ -40,8 +40,9 @@ export const faqStyles = tv({
     header: 'flex min-w-0 flex-col items-start gap-4',
     eyebrow: 'inline-flex items-center gap-2 text-xs font-medium text-on-surface-variant',
     eyebrowMark: 'size-1.5 rounded-full bg-outline',
-    title: 'max-w-[14ch] text-4xl leading-[1.08] font-semibold tracking-tight text-on-surface',
-    description: 'max-w-sm text-sm leading-relaxed text-on-surface-variant',
+    title:
+      'max-w-[14ch] text-4xl leading-[1.08] font-semibold tracking-tight text-balance text-on-surface',
+    description: 'max-w-sm text-sm leading-relaxed text-pretty text-on-surface-variant',
     list: 'flex min-w-0 flex-col gap-3',
     item: [
       'group/faq-item isolate rounded-container border border-outline-subtle bg-surface-raised last:border-b',
