@@ -157,6 +157,7 @@ describe('ExpandableCard', () => {
     expect(document.querySelectorAll('[data-slot="expandable-card-overlay"]')).toHaveLength(1);
     await screen.rerender(<Card isOpen={false} />);
     await expect.element(page.getByRole('dialog')).not.toBeInTheDocument();
+    await expect.poll(() => document.querySelector('[inert]')).toBeNull();
     const trigger = screen.getByRole('button', { name: /Coastal notes/ });
     trigger.element().focus();
     await expect.element(trigger).toHaveFocus();
