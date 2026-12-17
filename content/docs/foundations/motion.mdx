@@ -27,18 +27,24 @@ Place the provider around a flow-content region, not directly inside a table, li
 
 ## Timing reference
 
-| Change                  | Timing / curve                         |
-| ----------------------- | -------------------------------------- |
-| Fill, border and shadow | 100ms · `ease-out`                     |
-| Press scale             | 250ms · `ease`                         |
-| Popover                 | 150ms in / 100ms out · `ease`          |
-| Dialog                  | 250ms in / 100ms out · `ease-out-quad` |
-| Sheet                   | 250ms in / 200ms out · `ease-fluid`    |
-| Switch thumb            | 300ms · `ease-fluid`                   |
-| Toast                   | 350ms · `ease-fluid`                   |
+| Change                  | Timing / curve                             |
+| ----------------------- | ------------------------------------------ |
+| Fill, border and shadow | 100ms · `ease-out`                         |
+| Press scale             | 250ms · `ease`                             |
+| Popover                 | 150ms in / 100ms out · `ease`              |
+| Dialog                  | 250ms in / 100ms out · `ease-out-quad`     |
+| Sheet                   | 250ms in / 200ms out · `ease-fluid`        |
+| Switch thumb            | 300ms · `ease-fluid`                       |
+| Toast                   | 350ms · `ease-fluid`                       |
+| Chart first reveal      | 600–700ms · `ease-fluid`, capped stagger   |
+| Chart data change       | 450–600ms · `ease-fluid`                   |
+| Chart hover and focus   | 150ms · `ease-out`, opacity or colour only |
 
 `ease-fluid` is `cubic-bezier(0.32, 0.72, 0, 1)`;
 `ease-out-quad` is `cubic-bezier(0.25, 0.46, 0.45, 0.94)`.
+
+Charts move their geometry on first view and when data changes. Hovering or focusing a mark only
+dims the others; it never moves anything, and reduced motion keeps that dimming.
 
 ## Haptics
 

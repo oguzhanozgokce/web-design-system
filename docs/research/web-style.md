@@ -106,10 +106,20 @@ Use weights 400/500/600 and zero letter spacing at 16px and below. Material type
 | Field error | Height 350ms, opacity 150ms |
 | Toast | 350ms enter, 250ms exit, `ease-fluid` |
 | Spinner / shimmer | 0.75s linear rotation / 2s linear translation |
+| Chart first reveal | Bars 600ms `ease-fluid`, 14ms stagger capped at 320ms; lines draw in 700ms, points fade 250ms after |
+| Chart data change | Bars 600ms, line paths 450ms, `ease-fluid` |
+| Chart active mark | Ring and marker glide on the spatial spring; opacity 150ms `ease-out` |
+| Chart emphasis | Dim 150ms `ease-out`; funnel restores in 250ms; tooltip fades 150ms |
 
 `ease-fluid` = `cubic-bezier(0.32, 0.72, 0, 1)`;
 `ease-out-quad` = `cubic-bezier(0.25, 0.46, 0.45, 0.94)`.
 Use shared motion helpers. Springs are for gestures that carry velocity.
+
+Chart rules: a chart animates its geometry once on first view and again when data changes; hover
+and focus change only opacity or colour and never move a mark. Reveal staggers stay capped so a
+long series does not delay reading. Keyboard moves use the same timings as the pointer and never
+add a delay. Transitions, not keyframes, drive every hover state so a fast pointer can retarget
+them mid-flight.
 `DSProvider` reduced motion removes spatial changes; disabled motion is immediate. Preserve OS preferences.
 
 Haptics are opt-in through `DSProvider` and touch-only: 8ms for a selection change, 15ms for a
