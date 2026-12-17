@@ -33,6 +33,7 @@ import { CookieConsent } from '@/registry/ds/ui/cookie-consent';
 import { FunnelChart } from '@/registry/ds/ui/funnel-chart';
 import { HoldToConfirmButton } from '@/registry/ds/ui/hold-to-confirm-button';
 import { Marquee } from '@/registry/ds/ui/marquee';
+import { StatCard } from '@/registry/ds/ui/stat-card';
 import { NotFound } from '@/registry/ds/ui/not-found';
 import { BarChart } from '@/registry/ds/ui/bar-chart';
 import { Button } from '@/registry/ds/ui/button';
@@ -290,6 +291,16 @@ export const galleryPreviews: Record<string, () => ReactNode> = {
   ),
   'hold-to-confirm-button': () => (
     <HoldToConfirmButton onConfirm={() => {}}>Hold to delete</HoldToConfirmButton>
+  ),
+  'stat-card': () => (
+    <StatCard
+      className="w-60"
+      label="Weekly visits"
+      value={1545}
+      delta={{ value: 0.124 }}
+      caption="vs last week"
+      trend={[980, 1120, 1060, 1290, 1410, 1380, 1545]}
+    />
   ),
   marquee: () => (
     <Marquee gap={24} className="w-64">

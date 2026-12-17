@@ -73,7 +73,7 @@ Historical references and proposals: `docs/research/wave-2-requests.md`.
 | ReorderableList (outline/plain rows, accessible reordering, controlled order)       | data-display | GridList, useDragAndDrop, Motion       | ✅     |
 | Carousel                                                                            | layout       | scroll-snap                            | ⬜     |
 | Timeline, DescriptionList                                                           | data-display | —                                      | ⬜     |
-| StatCard                                                                            | data-display | Card, RollingNumber, Sparkline         | ⬜     |
+| StatCard (rolling value, polarity-toned change, caption, sparkline)                 | data-display | Card, RollingNumber, Sparkline, Tag    | ✅     |
 | Chart, BarChart, LineChart, AreaChart, Sparkline, ChartCard (Bencho, BoardUI ideas) | charts       | hand-written SVG and HTML, lib/chart   | ✅     |
 | DynamicIsland, ActivityBars; the stats island is an example, not a prop             | feedback     | RAC Button, motion                     | ✅     |
 | CookieConsent (card, banner, compact; inline preferences and async confirmation)    | feedback     | Disclosure, Switch, Button             | ✅     |

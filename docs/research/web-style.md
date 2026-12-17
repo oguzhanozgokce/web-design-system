@@ -446,6 +446,13 @@ button at constant speed over 1500ms and drains in 200ms `ease-out` on early rel
 hold and fast reply are deliberate. Use it for frequent, costly actions; rare or sweeping ones
 get an alert dialog.
 
+### 2.50 Stat card
+
+Card geometry with an 8px rhythm: a 14px medium label in the variant text role, a 24px semibold
+value with tight tracking and tabular digits, then a soft change tag with its caption and an
+optional 96×32px sparkline at the end edge. Success and error tones follow polarity, never raw
+direction. One metric per card; equal cards sit in a grid, not nested in another card.
+
 ## 3. Variant API for actions and the rest of the library
 
 Use `variant` for treatment, `tone` for semantic intent and `size` for density. Shared vocabulary:

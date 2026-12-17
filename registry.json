@@ -1996,6 +1996,36 @@
       ]
     },
     {
+      "name": "stat-card",
+      "type": "registry:ui",
+      "title": "Stat Card",
+      "description": "A metric tile with a rolling value, a change tag toned by polarity, a caption and an optional sparkline.",
+      "categories": [
+        "data-display"
+      ],
+      "dependencies": [
+        "react-aria-components"
+      ],
+      "registryDependencies": [
+        "@ds/card",
+        "@ds/chart",
+        "@ds/ds-provider",
+        "@ds/labels",
+        "@ds/license",
+        "@ds/rolling-number",
+        "@ds/sparkline",
+        "@ds/tag",
+        "@ds/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ds/ui/stat-card.tsx",
+          "type": "registry:ui",
+          "target": "@ui/stat-card.tsx"
+        }
+      ]
+    },
+    {
       "name": "status-tag",
       "type": "registry:ui",
       "title": "Status Tag",
