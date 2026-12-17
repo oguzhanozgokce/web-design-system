@@ -49,7 +49,8 @@ its own script tags. Pass a `nonce` under a strict Content Security Policy.
 
 Pass `mode` and `onModeChange` when a theme library or your own state owns the theme. The button
 then changes nothing itself and stores nothing; it calls you inside the transition, so the reveal
-still plays. The preview above themes one panel this way.
+still plays. The preview above themes one panel this way, and this site's own theme switch is the
+same component connected to its theme provider.
 
 ```tsx
 const { resolvedTheme, setTheme } = useTheme();
