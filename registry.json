@@ -507,6 +507,34 @@
       ]
     },
     {
+      "name": "command-palette",
+      "type": "registry:ui",
+      "title": "Command Palette",
+      "description": "A dialog that opens from a keyboard shortcut, filters commands as you type and runs the focused one, built from Dialog, Menu and Kbd.",
+      "categories": [
+        "overlays"
+      ],
+      "dependencies": [
+        "react-aria-components"
+      ],
+      "registryDependencies": [
+        "@ds/dialog",
+        "@ds/ds-provider",
+        "@ds/kbd",
+        "@ds/license",
+        "@ds/menu",
+        "@ds/use-controllable-state",
+        "@ds/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ds/ui/command-palette.tsx",
+          "type": "registry:ui",
+          "target": "@ui/command-palette.tsx"
+        }
+      ]
+    },
+    {
       "name": "content-state",
       "type": "registry:ui",
       "title": "Content State",

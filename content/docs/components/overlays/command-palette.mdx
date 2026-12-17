@@ -1,0 +1,83 @@
+---
+title: Command Palette
+description: A dialog that opens from a keyboard shortcut, filters commands as you type and runs the focused one, built from Dialog, Menu and Kbd.
+---
+
+<ComponentPreview name="command-palette-demo" />
+
+## Installation
+
+<InstallCommand name="command-palette" />
+
+## Usage
+
+```tsx
+import { CommandPalette } from '@/components/ds/command-palette';
+import { MenuHeader, MenuItem, MenuSection } from '@/components/ds/menu';
+
+<CommandPalette>
+  <MenuSection>
+    <MenuHeader>Go to</MenuHeader>
+    <MenuItem href="/dashboard">Dashboard</MenuItem>
+    <MenuItem href="/reports">Reports</MenuItem>
+  </MenuSection>
+  <MenuSection>
+    <MenuHeader>Actions</MenuHeader>
+    <MenuItem shortcut={['mod', 'n']} onAction={createReport}>
+      New report
+    </MenuItem>
+  </MenuSection>
+</CommandPalette>;
+```
+
+Commands are ordinary [Menu](/docs/components/overlays/menu) items, so icons, descriptions,
+shortcuts, links and sections work as they do in a menu. Render one palette near the root of the
+app. Command K, or Control K away from Apple devices, toggles it from anywhere; typing filters by
+each item's text, ignoring case and accents, and running a command closes the palette.
+
+Put in it what people do often and would rather not hunt for: places to go and actions to take.
+Keep the wording the same as the buttons and menus those commands also live in.
+
+## Examples
+
+### Your own trigger and shortcut
+
+`isOpen` and `onOpenChange` connect a visible button, as the preview does. The preview turns the
+shortcut off because this site already uses Command K for search. `shortcutKey` changes
+the letter, and `null` turns the shortcut off when the app handles keys itself. Give an item
+`textValue` when its content is not plain text, and add words people might search for:
+
+```tsx
+<MenuItem textValue="Settings preferences options">Settings</MenuItem>
+```
+
+## API
+
+| Prop           | Type                            | Default          |
+| -------------- | ------------------------------- | ---------------- |
+| `children`     | Menu items and sections         | required         |
+| `isOpen`       | `boolean`                       |                  |
+| `defaultOpen`  | `boolean`                       | `false`          |
+| `onOpenChange` | `(isOpen: boolean) => void`     |                  |
+| `onAction`     | `(key: Key) => void`            |                  |
+| `shortcutKey`  | `string \| null`                | `'k'`            |
+| `showHints`    | `boolean`                       | `true`           |
+| `size`         | Dialog's `DialogSize`           | `'lg'`           |
+| `labels`       | `Partial<CommandPaletteLabels>` | English defaults |
+| `className`    | `string`                        |                  |
+
+`defaultCommandPaletteLabels` exports `title`, `placeholder`, `empty`, `navigate`, `select` and
+`close`. Override them through `labels` or `DSProvider`'s `commandPalette` namespace.
+
+It renders Dialog's overlay and surface. Inside are `command-palette-field`,
+`command-palette-input`, the Menu's `menu` and `command-palette-hints`.
+
+## Accessibility and motion
+
+- Focus stays in the search field while the arrow keys move through the commands, so typing and
+  choosing never compete. Enter runs the focused command and Escape closes the palette.
+- The field is a `searchbox` and the commands are a `menu`; the focused command is announced
+  through `aria-activedescendant`.
+- The key hints are decorative, hidden from assistive technology and from touch devices.
+- The palette enters with Dialog's motion. Filtering is instant: the list changes on every key
+  press, and animating it would get in the way.

@@ -467,6 +467,13 @@ revealed by a circle growing from the button's centre over 450ms on `ease-fluid`
 does not move or fade. Reduced motion cross-fades in 300ms and disabled motion switches at once.
 This is the only animation in a theme change.
 
+### 2.53 Command palette
+
+A `lg` Dialog pinned 12vh from the top on wider screens. A borderless 48px search row with a 20px
+icon and 16px text sits above a Menu with 8px padding; its bottom hairline turns primary while the
+field has keyboard focus. A 12px hint row with small Kbd keys closes the surface and is hidden on
+touch. Only the Dialog entrance animates; filtering is instant.
+
 ## 3. Variant API for actions and the rest of the library
 
 Use `variant` for treatment, `tone` for semantic intent and `size` for density. Shared vocabulary:

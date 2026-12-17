@@ -56,7 +56,7 @@ Historical references and proposals: `docs/research/wave-2-requests.md`.
 | DateField, TimeField, DatePicker, DateRangePicker                                   | date-time    | DatePicker, DateRangePicker, DateField | ⬜     |
 | OtpField                                                                            | inputs       | own, single hidden input (Bencho idea) | ⬜     |
 | TagField / MultiSelect                                                              | inputs       | ComboBox + TagGroup                    | ⬜     |
-| CommandPalette                                                                      | navigation   | Autocomplete, Dialog                   | ⬜     |
+| CommandPalette (shortcut, type-to-filter, Menu items as commands)                   | overlays     | Autocomplete, Dialog, Menu, Kbd        | ✅     |
 | ColorPicker, ColorArea, ColorSlider, ColorSwatch                                    | inputs       | Color* components                      | ⬜     |
 | FileDropzone, FileList, FileUpload (after Bencho's upload dropzone)                 | inputs       | DropZone, FileTrigger, GridList        | ✅     |
 | NumberField compact layout, RollingNumber (after Bencho's rolling counter)          | inputs       | NumberField, own odometer              | ✅     |
