@@ -1142,6 +1142,31 @@
       ]
     },
     {
+      "name": "hold-to-confirm-button",
+      "type": "registry:ui",
+      "title": "Hold To Confirm Button",
+      "description": "A button that runs its action only after being held, filling while pressed and draining when released early, with automatic pending state for async actions.",
+      "categories": [
+        "actions"
+      ],
+      "dependencies": [
+        "react-aria-components"
+      ],
+      "registryDependencies": [
+        "@ds/button",
+        "@ds/ds-provider",
+        "@ds/license",
+        "@ds/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ds/ui/hold-to-confirm-button.tsx",
+          "type": "registry:ui",
+          "target": "@ui/hold-to-confirm-button.tsx"
+        }
+      ]
+    },
+    {
       "name": "icon-button",
       "type": "registry:ui",
       "title": "Icon Button",

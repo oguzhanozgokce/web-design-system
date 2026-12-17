@@ -439,6 +439,13 @@ One row of equal items looping at a constant 40px per second (`linear`), never f
 content. Edges fade over 48px. It pauses on hover, press, focus inside and a focus-revealed toggle;
 reduced motion shows one still, scrollable copy. Use it for glanceable sets only, one per view.
 
+### 2.49 Hold to confirm button
+
+Button geometry in `soft · error` by default. A `currentColor` fill at 20% opacity crosses the
+button at constant speed over 1500ms and drains in 200ms `ease-out` on early release. The slow
+hold and fast reply are deliberate. Use it for frequent, costly actions; rare or sweeping ones
+get an alert dialog.
+
 ## 3. Variant API for actions and the rest of the library
 
 Use `variant` for treatment, `tone` for semantic intent and `size` for density. Shared vocabulary:

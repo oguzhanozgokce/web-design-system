@@ -31,6 +31,7 @@ import { Banner } from '@/registry/ds/ui/banner';
 import { Breadcrumb, Breadcrumbs } from '@/registry/ds/ui/breadcrumbs';
 import { CookieConsent } from '@/registry/ds/ui/cookie-consent';
 import { FunnelChart } from '@/registry/ds/ui/funnel-chart';
+import { HoldToConfirmButton } from '@/registry/ds/ui/hold-to-confirm-button';
 import { Marquee } from '@/registry/ds/ui/marquee';
 import { NotFound } from '@/registry/ds/ui/not-found';
 import { BarChart } from '@/registry/ds/ui/bar-chart';
@@ -286,6 +287,9 @@ export const galleryPreviews: Record<string, () => ReactNode> = {
         ))}
       </div>
     </div>
+  ),
+  'hold-to-confirm-button': () => (
+    <HoldToConfirmButton onConfirm={() => {}}>Hold to delete</HoldToConfirmButton>
   ),
   marquee: () => (
     <Marquee gap={24} className="w-64">
