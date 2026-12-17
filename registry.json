@@ -288,6 +288,32 @@
       ]
     },
     {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "A row of slides on native scrolling and scroll snap, with previous and next buttons, page indicators and slides labelled by position.",
+      "categories": [
+        "layout"
+      ],
+      "dependencies": [
+        "react-aria-components"
+      ],
+      "registryDependencies": [
+        "@ds/ds-provider",
+        "@ds/icon-button",
+        "@ds/labels",
+        "@ds/license",
+        "@ds/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ds/ui/carousel.tsx",
+          "type": "registry:ui",
+          "target": "@ui/carousel.tsx"
+        }
+      ]
+    },
+    {
       "name": "chart-card",
       "type": "registry:ui",
       "title": "Chart Card",
@@ -709,7 +735,7 @@
       "name": "ds-provider",
       "type": "registry:ui",
       "title": "DSProvider",
-      "description": "Supplies locale, client-side routing, label overrides, icons and the motion preference to every component.",
+      "description": "Supplies locale, client-side routing, label overrides, icons, the motion preference and opt-in haptics to every component.",
       "categories": [
         "foundations"
       ],
@@ -718,6 +744,7 @@
         "react-aria-components"
       ],
       "registryDependencies": [
+        "@ds/haptics",
         "@ds/icons",
         "@ds/labels",
         "@ds/license",
@@ -847,6 +874,36 @@
       ]
     },
     {
+      "name": "expandable-card",
+      "type": "registry:ui",
+      "title": "Expandable Card",
+      "description": "A media card that expands into a detail dialog with shared image and title transitions, pointer lighting and a full-screen mobile layout.",
+      "categories": [
+        "layout"
+      ],
+      "dependencies": [
+        "motion",
+        "react-aria-components"
+      ],
+      "registryDependencies": [
+        "@ds/button",
+        "@ds/ds-provider",
+        "@ds/icon-button",
+        "@ds/license",
+        "@ds/motion",
+        "@ds/theme-scope",
+        "@ds/use-controllable-state",
+        "@ds/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ds/ui/expandable-card.tsx",
+          "type": "registry:ui",
+          "target": "@ui/expandable-card.tsx"
+        }
+      ]
+    },
+    {
       "name": "fab",
       "type": "registry:ui",
       "title": "FAB",
@@ -870,6 +927,33 @@
           "path": "registry/ds/ui/fab.tsx",
           "type": "registry:ui",
           "target": "@ui/fab.tsx"
+        }
+      ]
+    },
+    {
+      "name": "faq",
+      "type": "registry:ui",
+      "title": "FAQ",
+      "description": "An editorial FAQ section with numbered questions, a moving active rail, a pointer-responsive illustration and split or centered layouts.",
+      "categories": [
+        "layout"
+      ],
+      "dependencies": [
+        "motion",
+        "react-aria-components"
+      ],
+      "registryDependencies": [
+        "@ds/disclosure",
+        "@ds/ds-provider",
+        "@ds/license",
+        "@ds/motion",
+        "@ds/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ds/ui/faq.tsx",
+          "type": "registry:ui",
+          "target": "@ui/faq.tsx"
         }
       ]
     },
@@ -1045,8 +1129,10 @@
       "registryDependencies": [
         "@ds/chart",
         "@ds/ds-provider",
+        "@ds/labels",
         "@ds/license",
         "@ds/motion",
+        "@ds/use-controllable-state",
         "@ds/utils"
       ],
       "files": [
@@ -1059,6 +1145,50 @@
           "path": "registry/ds/lib/funnel-chart.ts",
           "type": "registry:lib",
           "target": "@lib/funnel-chart.ts"
+        }
+      ]
+    },
+    {
+      "name": "haptics",
+      "type": "registry:lib",
+      "title": "Haptics",
+      "description": "Short vibration patterns for touch selection and press feedback, with a rate limit and a silent fallback where the Vibration API is missing.",
+      "categories": [
+        "foundations"
+      ],
+      "registryDependencies": [
+        "@ds/license"
+      ],
+      "files": [
+        {
+          "path": "registry/ds/lib/haptics.ts",
+          "type": "registry:lib",
+          "target": "@lib/haptics.ts"
+        }
+      ]
+    },
+    {
+      "name": "hold-to-confirm-button",
+      "type": "registry:ui",
+      "title": "Hold To Confirm Button",
+      "description": "A button that runs its action only after being held, filling while pressed and draining when released early, with automatic pending state for async actions.",
+      "categories": [
+        "actions"
+      ],
+      "dependencies": [
+        "react-aria-components"
+      ],
+      "registryDependencies": [
+        "@ds/button",
+        "@ds/ds-provider",
+        "@ds/license",
+        "@ds/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ds/ui/hold-to-confirm-button.tsx",
+          "type": "registry:ui",
+          "target": "@ui/hold-to-confirm-button.tsx"
         }
       ]
     },
@@ -1281,6 +1411,31 @@
           "path": "registry/ds/ui/list-box.tsx",
           "type": "registry:ui",
           "target": "@ui/list-box.tsx"
+        }
+      ]
+    },
+    {
+      "name": "marquee",
+      "type": "registry:ui",
+      "title": "Marquee",
+      "description": "A row that loops its content at a steady speed, pauses on hover, focus, press or a keyboard control, and becomes a still, scrollable row with reduced motion.",
+      "categories": [
+        "data-display"
+      ],
+      "dependencies": [
+        "react-aria-components"
+      ],
+      "registryDependencies": [
+        "@ds/ds-provider",
+        "@ds/license",
+        "@ds/use-controllable-state",
+        "@ds/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ds/ui/marquee.tsx",
+          "type": "registry:ui",
+          "target": "@ui/marquee.tsx"
         }
       ]
     },
@@ -1863,6 +2018,36 @@
           "path": "registry/ds/ui/spinner.tsx",
           "type": "registry:ui",
           "target": "@ui/spinner.tsx"
+        }
+      ]
+    },
+    {
+      "name": "stat-card",
+      "type": "registry:ui",
+      "title": "Stat Card",
+      "description": "A metric tile with a rolling value, a change tag toned by polarity, a caption and an optional sparkline.",
+      "categories": [
+        "data-display"
+      ],
+      "dependencies": [
+        "react-aria-components"
+      ],
+      "registryDependencies": [
+        "@ds/card",
+        "@ds/chart",
+        "@ds/ds-provider",
+        "@ds/labels",
+        "@ds/license",
+        "@ds/rolling-number",
+        "@ds/sparkline",
+        "@ds/tag",
+        "@ds/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ds/ui/stat-card.tsx",
+          "type": "registry:ui",
+          "target": "@ui/stat-card.tsx"
         }
       ]
     },

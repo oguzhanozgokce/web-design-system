@@ -245,6 +245,49 @@ describe('BarChart', () => {
     expect(onAction).toHaveBeenCalledTimes(2);
   });
 
+  it('ticks once per touched column and on a touch action only when haptics are enabled', async () => {
+    const vibrate = vi.spyOn(navigator, 'vibrate').mockReturnValue(true);
+    const now = performance.now.bind(performance);
+    let skipped = 0;
+    vi.spyOn(performance, 'now').mockImplementation(() => now() + skipped);
+    const touch = (plot: HTMLElement, type: string, fraction: number) => {
+      const rect = plot.getBoundingClientRect();
+      plot.dispatchEvent(
+        new PointerEvent(type, {
+          bubbles: true,
+          cancelable: true,
+          pointerId: 7,
+          pointerType: 'touch',
+          isPrimary: true,
+          clientX: rect.left + rect.width * fraction,
+          clientY: rect.top + rect.height / 2,
+        }),
+      );
+    };
+    const scrub = async (provider: { haptics?: boolean; motion: 'reduced' }) => {
+      const screen = await renderWithDS(<Visits onAction={() => {}} />, { provider });
+      const plot = screen.getByRole('group', { name: 'Visits' }).element() as HTMLElement;
+      const all = groups(screen.container);
+      skipped += 1000;
+      touch(plot, 'pointerdown', 0.1);
+      await expect.element(all[0]).toHaveAttribute('data-active');
+      touch(plot, 'pointermove', 0.2);
+      skipped += 1000;
+      touch(plot, 'pointermove', 0.9);
+      await expect.element(all[2]).toHaveAttribute('data-active');
+      touch(plot, 'click', 0.9);
+      await screen.unmount();
+    };
+    try {
+      await scrub({ motion: 'reduced' });
+      expect(vibrate).not.toHaveBeenCalled();
+      await scrub({ motion: 'reduced', haptics: true });
+      expect(vibrate.mock.calls).toEqual([[8], [8], [15]]);
+    } finally {
+      vi.restoreAllMocks();
+    }
+  });
+
   it('follows a controlled active index', async () => {
     const onActiveIndexChange = vi.fn();
     const screen = await renderWithDS(

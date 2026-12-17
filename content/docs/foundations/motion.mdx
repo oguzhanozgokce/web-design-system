@@ -8,6 +8,7 @@ Use motion to connect an action to its result. Keep ordinary controls quick and 
 <ComponentPreview name="switch-demo" />
 
 <FoundationFlow
+  ordered={false}
   caption="Set motion on DSProvider. Nested providers and portaled overlays keep the same preference."
   steps={[
     { title: 'system', description: 'Follow the operating system. This is the default.' },
@@ -27,18 +28,42 @@ Place the provider around a flow-content region, not directly inside a table, li
 
 ## Timing reference
 
-| Change                  | Timing / curve                         |
-| ----------------------- | -------------------------------------- |
-| Fill, border and shadow | 100ms · `ease-out`                     |
-| Press scale             | 250ms · `ease`                         |
-| Popover                 | 150ms in / 100ms out · `ease`          |
-| Dialog                  | 250ms in / 100ms out · `ease-out-quad` |
-| Sheet                   | 250ms in / 200ms out · `ease-fluid`    |
-| Switch thumb            | 300ms · `ease-fluid`                   |
-| Toast                   | 350ms · `ease-fluid`                   |
+| Change                  | Timing / curve                             |
+| ----------------------- | ------------------------------------------ |
+| Fill, border and shadow | 100ms · `ease-out`                         |
+| Press scale             | 160ms · `ease-out`                         |
+| Popover                 | 150ms in / 100ms out · `ease`              |
+| Dialog                  | 250ms in / 100ms out · `ease-out-quad`     |
+| Sheet                   | 250ms in / 200ms out · `ease-fluid`        |
+| Switch thumb            | 300ms · `ease-fluid`                       |
+| Toast                   | 350ms · `ease-fluid`                       |
+| Chart first reveal      | 600–700ms · `ease-fluid`, capped stagger   |
+| Chart data change       | 450–600ms · `ease-fluid`                   |
+| Chart hover and focus   | 150ms · `ease-out`, opacity or colour only |
 
 `ease-fluid` is `cubic-bezier(0.32, 0.72, 0, 1)`;
 `ease-out-quad` is `cubic-bezier(0.25, 0.46, 0.45, 0.94)`.
+
+Charts move their geometry on first view and when data changes. Hovering or focusing a mark only
+dims the others; it never moves anything, and reduced motion keeps that dimming.
+
+## Haptics
+
+Touch feedback is off by default. Turn it on for the whole app, usually from a user setting:
+
+```tsx
+<DSProvider haptics>{children}</DSProvider>
+```
+
+Charts then play an 8ms tick each time a finger moves onto a new category or funnel stage, and a
+15ms tap when a touch calls `onAction`. Mouse, pen and keyboard input never vibrate, and every
+tick accompanies a visible change. Selection ticks are limited to one per 60ms.
+
+This uses the Vibration API, which Chrome on Android supports. Safari, including on iOS, and
+Firefox do not, so treat it as an enhancement: nothing happens there and nothing breaks. There is
+no operating-system preference a page can read for haptics, which is why the provider asks you to
+opt in. For your own touch interactions, call `useHaptics()` from the provider, or `playHaptic()`
+from `@/lib/ds/haptics` outside React.
 
 ## Build on the shared motion
 

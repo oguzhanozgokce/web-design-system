@@ -91,12 +91,14 @@ Dark shadows include a subtle rim. Exact layer values are maintained in `registr
 | Display | `text-4xl` through `text-6xl font-semibold tracking-tight` |
 
 Use weights 400/500/600 and zero letter spacing at 16px and below. Material type utilities are retired.
+Display and centred titles use `text-balance`; multi-line descriptions use `text-pretty`. Numbers
+that change or align use `tabular-digits`.
 
 ### 1.8 Motion
 
 | Motion | Timing |
 | --- | --- |
-| Control scale | 250ms `ease`; colour, border and shadow 100ms `ease-out` |
+| Control scale | 160ms `ease-out`; colour, border and shadow 100ms `ease-out` |
 | Popover/list/tooltip | 150ms enter, 100ms exit; transform and opacity |
 | Dialog | 250ms `ease-out-quad` enter from scale 1.05; 100ms exit to 0.95 |
 | Sheet/drawer | 250ms enter, 200ms exit, `ease-fluid` |
@@ -106,11 +108,27 @@ Use weights 400/500/600 and zero letter spacing at 16px and below. Material type
 | Field error | Height 350ms, opacity 150ms |
 | Toast | 350ms enter, 250ms exit, `ease-fluid` |
 | Spinner / shimmer | 0.75s linear rotation / 2s linear translation |
+| Chart first reveal | Bars 600ms `ease-fluid`, 14ms stagger capped at 320ms; lines draw in 700ms, points fade 250ms after |
+| Chart data change | Bars 600ms, line paths 450ms, `ease-fluid` |
+| Chart active mark | Ring and marker glide on the spatial spring; opacity 150ms `ease-out` |
+| Chart emphasis | Dim 150ms `ease-out`; funnel restores in 250ms; tooltip fades 150ms |
 
 `ease-fluid` = `cubic-bezier(0.32, 0.72, 0, 1)`;
 `ease-out-quad` = `cubic-bezier(0.25, 0.46, 0.45, 0.94)`.
 Use shared motion helpers. Springs are for gestures that carry velocity.
+Nothing enters from `scale(0)`: small marks such as badges start at 0.9 with opacity 0, overlays
+at their documented scale.
+
+Chart rules: a chart animates its geometry once on first view and again when data changes; hover
+and focus change only opacity or colour and never move a mark. Reveal staggers stay capped so a
+long series does not delay reading. Keyboard moves use the same timings as the pointer and never
+add a delay. Transitions, not keyframes, drive every hover state so a fast pointer can retarget
+them mid-flight.
 `DSProvider` reduced motion removes spatial changes; disabled motion is immediate. Preserve OS preferences.
+
+Haptics are opt-in through `DSProvider` and touch-only: 8ms for a selection change, 15ms for a
+pressed action, never longer than 40ms and at most one selection tick per 60ms. Each one pairs
+with a visible change; hover, focus, keyboard and page load never vibrate.
 
 ### 1.9 Neutral surfaces and sparing accent
 
@@ -378,7 +396,9 @@ spatial changes. See [the consent study](cookie-consent.md) for references.
 - Lightbox: full-screen Dialog, thumbnail Tabs, native zoom overflow, named controls and retryable
   image errors. Use existing surfaces and keep panning unanimated.
 - FunnelChart: mono by default, chart roles for categorical stages, visible counts/rate denominators
-  and a semantic table. Compose period controls with ChartCard; avoid pointer-move geometry.
+  and a semantic table. Compose period controls with ChartCard. The emphasised stage stays at full
+  strength while the others drop to 38% opacity, 150ms to dim and 250ms to restore; geometry never
+  moves on hover.
 - Onboarding: a Card example with Checkbox, Disclosure and LinearProgress. Completion comes from
   application data; it has no separate registry state contract.
 
@@ -388,6 +408,57 @@ Outline uses raised 20px rows, subtle borders and 8px gaps; plain uses dividers 
 Keep 40px drag controls and consumer-owned content. Dim the source and show a primary insertion
 line during drag; commit order only on completed drops. Animate committed positions with a 250ms
 fluid transform, suppressed under reduced motion. See [the study](reorderable-list.md).
+
+### 2.46 Expandable card
+
+Outline, elevated or soft card with a 20px container radius. With media, default to a full-bleed
+cover with caption over a `media-surface` scrim and matching `on-media-surface` text; `stacked`
+separates image and caption. These media roles use the inverse neutral pair in light mode and
+the lowest neutral surface pair in dark mode. A shared surface, media and heading expand into a
+24px-radius detail dialog over 350ms `ease-fluid`; body content follows with a short fade and rise.
+Hover adds neutral pointer lighting and 4% image zoom. The dialog fills the viewport
+below 640px, keeps its close action visible and scrolls long content. Closing reverses to the
+source card without moving the surrounding layout. Reduced motion uses fades; disabled motion
+is immediate. Original implementation guided by [Motion layout animation](https://motion.dev/docs/react-layout-animations)
+and [React Aria modal](https://react-aria.adobe.com/Modal) contracts.
+
+### 2.47 FAQ
+
+Split editorial heading and numbered, 20px-radius question cards; a centered layout omits artwork.
+Use raised neutral surfaces, subtle borders and a small primary rail on the active question.
+Disclosure owns expansion and search-in-page. A decorative card stack responds to pointer velocity
+through shared springs and fans on question changes; the rail moves with 350ms `ease-fluid`.
+Hide artwork and stack columns below 1024px. Reduced motion removes spatial effects; disabled
+motion is immediate. Original design informed by [HeroUI FAQ layout](https://heroui.com/en/docs/react/components/accordion#faq-layout),
+[EasyUI FAQ](https://easyui.site/components/faq) and [Astryx surfaces](https://astryx.atmeta.com/components);
+no reference source copied.
+
+### 2.48 Marquee
+
+One row of equal items looping at a constant 40px per second (`linear`), never faster for longer
+content. Edges fade over 48px. It pauses on hover, press, focus inside and a focus-revealed toggle;
+reduced motion shows one still, scrollable copy. Use it for glanceable sets only, one per view.
+
+### 2.49 Hold to confirm button
+
+Button geometry in `soft · error` by default. A `currentColor` fill at 20% opacity crosses the
+button at constant speed over 1500ms and drains in 200ms `ease-out` on early release. The slow
+hold and fast reply are deliberate. Use it for frequent, costly actions; rare or sweeping ones
+get an alert dialog.
+
+### 2.50 Stat card
+
+Card geometry with an 8px rhythm: a 14px medium label in the variant text role, a 24px semibold
+value with tight tracking and tabular digits, then a soft change tag with its caption and an
+optional 96×32px sparkline at the end edge. Success and error tones follow polarity, never raw
+direction. One metric per card; equal cards sit in a grid, not nested in another card.
+
+### 2.51 Carousel
+
+A native scroll row with start-edge snapping and a 16px gap. Below it, 6px page dots in 24px
+targets sit at the start and two small outline icon buttons at the end; the current dot widens to
+16px in the surface text role. Buttons scroll smoothly, or jump under reduced motion. No autoplay
+and no controls over the content. Show part of the next slide so the row reads as scrollable.
 
 ## 3. Variant API for actions and the rest of the library
 
@@ -452,6 +523,12 @@ Settled by the owner on 2026-11-07:
     ring) keep `primary`, which is lighter in dark mode and stays readable on dark surfaces.
 12. **Tabs overflow**: scroll buttons at the ends.
 13. **FAB and avatar group**: follow the reference libraries, not Material.
+
+Settled by the owner on 2026-12-17:
+
+14. **Press timing**: the control scale takes 160ms `ease-out`, replacing 250ms `ease`, so press
+    feedback lands inside the 100–160ms range.
+15. **Entry scale**: no element enters from `scale(0)`; badges and file-list marks start at 0.9.
 
 
 ## Sidebar — 2026-11-08

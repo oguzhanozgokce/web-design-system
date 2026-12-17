@@ -234,6 +234,7 @@ export interface DisclosureTriggerProps extends Omit<
   children: ReactNode;
   description?: ReactNode;
   startIcon?: ReactNode;
+  indicator?: ReactNode;
   level?: HeadingLevel;
   className?: AriaButtonProps['className'];
 }
@@ -242,6 +243,7 @@ export function DisclosureTrigger({
   children,
   description,
   startIcon,
+  indicator,
   level = 3,
   className,
   ...props
@@ -273,7 +275,7 @@ export function DisclosureTrigger({
           ) : null}
         </span>
         <span aria-hidden="true" data-slot="disclosure-indicator" className={styles.indicator()}>
-          <icons.chevronDown />
+          {indicator ?? <icons.chevronDown />}
         </span>
       </AriaButton>
     </Heading>

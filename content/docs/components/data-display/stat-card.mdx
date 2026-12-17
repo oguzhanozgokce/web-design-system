@@ -1,0 +1,76 @@
+---
+title: Stat Card
+description: A metric tile with a rolling value, a change tag toned by polarity, a caption and an optional sparkline.
+---
+
+<ComponentPreview name="stat-card-demo" />
+
+## Installation
+
+<InstallCommand name="stat-card" />
+
+## Usage
+
+```tsx
+import { StatCard } from '@/components/ds/stat-card';
+
+<StatCard
+  label="Weekly visits"
+  value={1545}
+  delta={{ value: 0.124 }}
+  caption="vs last week"
+  trend={[980, 1120, 1060, 1290, 1410, 1380, 1545]}
+/>;
+```
+
+One card answers one question: what is the number, and which way is it moving. Pass the raw
+`value` and let `formatOptions` shape it, so the digits can roll when it changes and the locale
+decides separators and currency placement. For a chart people will read point by point, use
+[Chart Card](/docs/components/charts/chart-card).
+
+## Examples
+
+### Polarity, formats and icons
+
+`delta.value` is a fraction shown as a percentage. `polarity` says which direction is good: a
+falling refund rate is green with `'decrease-is-good'`, and `'neutral'` never colours the tag. A
+zero change reads "No change". The arrow and the spoken text carry the direction, so colour is
+never the only cue.
+
+<ComponentPreview name="stat-card-grid" align="stretch" />
+
+## API
+
+| Prop                 | Type                                | Default             |
+| -------------------- | ----------------------------------- | ------------------- |
+| `label`              | `string`                            | required            |
+| `value`              | `number`                            | required            |
+| `formatOptions`      | `Intl.NumberFormatOptions`          | locale default      |
+| `delta`              | `StatCardDelta`                     |                     |
+| `caption`            | `ReactNode`                         |                     |
+| `icon`               | `ReactNode`                         |                     |
+| `trend`              | `readonly (number \| null)[]`       |                     |
+| `trendColor`         | `ChartColor`                        | `'primary'`         |
+| `isAnimated`         | `boolean`                           | `true`              |
+| `variant`, `padding` | Card's `CardVariant`, `CardPadding` | `'outline'`, `'md'` |
+| `labels`             | `Partial<StatCardLabels>`           | English defaults    |
+| `className`          | `string`                            |                     |
+
+`StatCardDelta` has a `value`, optional `formatOptions` (percent with one decimal by default) and
+a `polarity` of `'increase-is-good'` (default), `'decrease-is-good'` or `'neutral'`.
+
+`defaultStatCardLabels` exports the `increase` (`Up {value}`), `decrease` (`Down {value}`) and
+`trend` (`{label} trend`) templates and `noChange`. Override them through `labels` or
+`DSProvider`'s `statCard` namespace. Values follow the provider locale.
+
+The root is Card's element, `data-slot="card"` with its `data-variant` and `data-padding`. Parts are `stat-card-label`,
+`stat-card-icon`, `stat-card-value` and `stat-card-change`, which carries `data-direction` of
+`up`, `down` or `none`.
+
+## Accessibility and motion
+
+- The card is a `group` named by its label, so several cards read as separate metrics.
+- Screen readers get the formatted value as plain text and "Up 12.4%" in place of the arrow.
+- The sparkline is an image named after the label, with its own hidden data table.
+- Digits roll and the sparkline draws once; under reduced motion both show their final state.
+  `isAnimated={false}` turns motion off for one card.

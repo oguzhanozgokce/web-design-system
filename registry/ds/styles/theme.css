@@ -68,6 +68,8 @@
   --color-surface-overlay: var(--surface-overlay);
   --color-surface-segment: var(--surface-segment);
   --color-surface-thumb: var(--surface-thumb);
+  --color-media-surface: light-dark(var(--inverse-surface), var(--surface-container-lowest));
+  --color-on-media-surface: light-dark(var(--inverse-on-surface), var(--on-surface));
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -391,9 +393,8 @@
 
 @utility transition-control {
   transition-property: scale, background-color, color, border-color, box-shadow, opacity;
-  transition-duration: 250ms, 100ms, 100ms, 100ms, 100ms, 150ms;
-  transition-timing-function:
-    ease, var(--ease-out), var(--ease-out), var(--ease-out), var(--ease-out), var(--ease-out);
+  transition-duration: 160ms, 100ms, 100ms, 100ms, 100ms, 150ms;
+  transition-timing-function: var(--ease-out);
 }
 
 @utility no-tap-highlight {

@@ -4,7 +4,7 @@ import { Link } from 'react-aria-components';
 import { memo, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import type { GalleryEntry } from '@/lib/gallery';
 import { filterGallery, type GalleryCategory } from '@/lib/gallery-search';
-import { ArrowForwardIcon, SearchIcon } from '@/registry/ds/lib/icons';
+import { SearchIcon } from '@/registry/ds/lib/icons';
 import { cn } from '@/registry/ds/lib/utils';
 import { Button } from '@/registry/ds/ui/button';
 import { Chip, ChipGroup } from '@/registry/ds/ui/chip';
@@ -79,7 +79,7 @@ const GalleryTile = memo(function GalleryTile({ entry }: { entry: GalleryEntry }
         data-slot="gallery-frame"
         className="aspect-[16/11] overflow-clip rounded-overlay border border-outline-subtle bg-surface-raised transition-[border-color,box-shadow] duration-200 ease-out group-hover:shadow-sm group-has-[a:focus-visible]:border-outline-variant"
       >
-        <div className="size-full transition-transform duration-300 ease-fluid motion-safe:group-hover:scale-[1.03]">
+        <div className="size-full">
           <FitPreview>
             {Preview ? (
               <PreviewThemeScope>
@@ -96,10 +96,6 @@ const GalleryTile = memo(function GalleryTile({ entry }: { entry: GalleryEntry }
         >
           {entry.title}
         </Link>
-        <ArrowForwardIcon
-          aria-hidden
-          className="text-on-surface-variant transition-transform duration-200 ease-out motion-safe:group-hover:translate-x-1 rtl:-scale-x-100 rtl:motion-safe:group-hover:-translate-x-1"
-        />
       </div>
     </li>
   );
@@ -168,7 +164,7 @@ export function ComponentGallery({
           />
           <p role="status" className="text-xs text-on-surface-variant tabular-nums">
             {isBrowsing && !expanded
-              ? `${visible.length} selected · ${entries.length} to explore`
+              ? `${visible.length} of ${entries.length} components`
               : `${visible.length} components`}
           </p>
           <div className="flex items-center gap-2">

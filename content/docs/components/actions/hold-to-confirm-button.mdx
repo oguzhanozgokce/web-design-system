@@ -1,0 +1,69 @@
+---
+title: Hold To Confirm Button
+description: A button that runs its action only after being held, filling while pressed and draining when released early, with automatic pending state for async actions.
+---
+
+<ComponentPreview name="hold-to-confirm-button-demo" />
+
+## Installation
+
+<InstallCommand name="hold-to-confirm-button" />
+
+## Usage
+
+```tsx
+import { HoldToConfirmButton } from '@/components/ds/hold-to-confirm-button';
+
+<HoldToConfirmButton onConfirm={() => deleteDraft(id)}>Hold to delete</HoldToConfirmButton>;
+```
+
+Use it for an action that is costly to undo and too frequent for a dialog: deleting a draft,
+removing a member, discarding changes. The hold replaces a second click, so the label should say
+to hold. For anything that destroys a lot of work, or that people rarely do, use an
+[alert dialog](/docs/components/overlays/alert-dialog) and explain the consequence.
+
+The fill runs at a constant speed for `duration` (1500ms) and drains in 200ms when the press ends
+early. Moving the pointer off the button cancels the hold. The slow hold against a quick release
+is deliberate: the wait is the confirmation, and the reply should feel immediate.
+
+## Examples
+
+### Variants and async actions
+
+It takes Button's `variant`, `tone` and `size`, and defaults to `soft` and `error`. When
+`onConfirm` returns a promise the button shows its pending state until the promise settles and
+ignores another hold in the meantime.
+
+<ComponentPreview name="hold-to-confirm-button-async" />
+
+## API
+
+| Prop                      | Type                                        | Default          |
+| ------------------------- | ------------------------------------------- | ---------------- |
+| `onConfirm`               | `() => void \| Promise<unknown>`            | required         |
+| `duration`                | `number` (milliseconds)                     | `1500`           |
+| `variant`                 | `'solid' \| 'soft' \| 'outline' \| 'ghost'` | `'soft'`         |
+| `tone`                    | `'primary' \| 'neutral' \| 'error'`         | `'error'`        |
+| `size`                    | `'sm' \| 'md' \| 'lg'`                      | `'md'`           |
+| `startIcon`, `endIcon`    | `ReactNode`                                 |                  |
+| `isDisabled`, `isPending` | `boolean`                                   |                  |
+| `labels`                  | `Partial<HoldToConfirmButtonLabels>`        | English defaults |
+| `className`               | `string`                                    |                  |
+
+`defaultHoldToConfirmButtonLabels` exports `hint` ("Press and hold to confirm"), the button's
+accessible description. Override it through `labels` or `DSProvider`'s `holdToConfirmButton`
+namespace.
+
+It renders Button's `data-slot="button"` with `data-holding` during a hold, `data-confirmed` from
+the moment it confirms until the press ends, and `data-pending` while a promise runs. The fill is
+`hold-fill` inside `hold-track`.
+
+## Accessibility and motion
+
+- Holding Space or Enter works the same as holding the pointer; releasing the key early cancels.
+- A screen reader or switch activation cannot hold, so it confirms at once. The description tells
+  those users what the button expects, and the action stays one deliberate activation.
+- The fill is progress feedback, so it stays under reduced motion; the press scale does not. With
+  motion disabled the fill appears at once while held.
+- With `haptics` on `DSProvider`, a touch hold plays one tap when it confirms.
+- The button sets `touch-action: none` so a held finger does not start a scroll.

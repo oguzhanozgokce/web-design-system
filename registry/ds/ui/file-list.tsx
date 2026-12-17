@@ -168,7 +168,7 @@ export const fileListStyles = tv({
         barRow:
           'transition-[grid-template-rows,opacity] duration-300 ease-fluid data-[status=complete]:delay-500 motion-reduce:transition-opacity',
         check:
-          'transition-[scale,opacity] duration-(--ds-duration-spatial-fast) ease-(--ds-ease-spatial-fast) starting:scale-0 starting:opacity-0 motion-reduce:transition-opacity motion-reduce:starting:scale-100',
+          'transition-[scale,opacity] duration-(--ds-duration-spatial-fast) ease-(--ds-ease-spatial-fast) starting:scale-90 starting:opacity-0 motion-reduce:transition-opacity motion-reduce:starting:scale-100',
       },
       reduced: {
         row: 'transition-opacity duration-150 ease-out starting:opacity-0',

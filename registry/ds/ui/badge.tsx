@@ -37,7 +37,7 @@ export const badgeStyles = tv({
       circular: `${seam} inset-s-[85.4%] top-[14.6%] -translate-x-1/2 -translate-y-1/2 rtl:translate-x-1/2`,
     },
     animated: {
-      true: 'transition-[scale,opacity] duration-(--ds-duration-spatial-fast) ease-(--ds-ease-spatial-fast) starting:scale-0 starting:opacity-0 motion-reduce:transition-none',
+      true: 'transition-[scale,opacity] duration-(--ds-duration-spatial-fast) ease-(--ds-ease-spatial-fast) starting:scale-90 starting:opacity-0 motion-reduce:transition-none',
       false: '',
     },
   },

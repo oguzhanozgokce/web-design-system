@@ -31,11 +31,15 @@ import { Banner } from '@/registry/ds/ui/banner';
 import { Breadcrumb, Breadcrumbs } from '@/registry/ds/ui/breadcrumbs';
 import { CookieConsent } from '@/registry/ds/ui/cookie-consent';
 import { FunnelChart } from '@/registry/ds/ui/funnel-chart';
+import { HoldToConfirmButton } from '@/registry/ds/ui/hold-to-confirm-button';
+import { Marquee } from '@/registry/ds/ui/marquee';
+import { StatCard } from '@/registry/ds/ui/stat-card';
 import { NotFound } from '@/registry/ds/ui/not-found';
 import { BarChart } from '@/registry/ds/ui/bar-chart';
 import { Button } from '@/registry/ds/ui/button';
 import { ButtonGroup } from '@/registry/ds/ui/button-group';
 import { Card, CardContent, CardFooter, CardHeader } from '@/registry/ds/ui/card';
+import { Carousel } from '@/registry/ds/ui/carousel';
 import { ChartLegend, ChartTooltip, type ChartSeries } from '@/registry/ds/ui/chart';
 import { ChartCard } from '@/registry/ds/ui/chart-card';
 import { Checkbox } from '@/registry/ds/ui/checkbox';
@@ -285,6 +289,43 @@ export const galleryPreviews: Record<string, () => ReactNode> = {
         ))}
       </div>
     </div>
+  ),
+  'hold-to-confirm-button': () => (
+    <HoldToConfirmButton onConfirm={() => {}}>Hold to delete</HoldToConfirmButton>
+  ),
+  'stat-card': () => (
+    <StatCard
+      className="w-60"
+      label="Weekly visits"
+      value={1545}
+      delta={{ value: 0.124 }}
+      caption="vs last week"
+      trend={[980, 1120, 1060, 1290, 1410, 1380, 1545]}
+    />
+  ),
+  carousel: () => (
+    <Carousel aria-label="Highlights" className="w-64" gap={8} slideClassName="basis-3/4">
+      {['Dashboards', 'Reports', 'Files'].map((label) => (
+        <div
+          key={label}
+          className="rounded-item bg-neutral-soft px-4 py-6 text-sm font-medium text-on-surface"
+        >
+          {label}
+        </div>
+      ))}
+    </Carousel>
+  ),
+  marquee: () => (
+    <Marquee gap={24} className="w-64">
+      {['Dashboards', 'Calendar', 'Messages', 'Files', 'Reports'].map((label) => (
+        <span
+          key={label}
+          className="rounded-control bg-neutral-soft px-3 py-1.5 text-xs font-medium whitespace-nowrap text-on-surface"
+        >
+          {label}
+        </span>
+      ))}
+    </Marquee>
   ),
   'funnel-chart': () => (
     <div className="w-full px-2">

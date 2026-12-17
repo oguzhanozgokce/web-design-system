@@ -1,0 +1,74 @@
+---
+title: Carousel
+description: A row of slides on native scrolling and scroll snap, with previous and next buttons, page indicators and slides labelled by position.
+---
+
+<ComponentPreview name="carousel-demo" align="stretch" />
+
+## Installation
+
+<InstallCommand name="carousel" />
+
+## Usage
+
+```tsx
+import { Carousel } from '@/components/ds/carousel';
+
+<Carousel aria-label="What teams say" slideClassName="basis-4/5 sm:basis-1/2">
+  {quotes.map((quote) => (
+    <QuoteCard key={quote.id} {...quote} />
+  ))}
+</Carousel>;
+```
+
+Each child becomes a slide. The row is an ordinary scroll container: a swipe, a trackpad, the
+arrow keys or the buttons all move it, and slides snap to the start edge. Nothing moves on its
+own; for a row that travels by itself, use [Marquee](/docs/components/data-display/marquee).
+
+`slideClassName` sets how much of the row a slide takes, `basis-full` by default. Leave part of
+the next slide showing, as in `basis-4/5`, so people can see there is more. Subtract the gap when
+several slides should fit exactly: `basis-[calc(50%-0.5rem)]` for two with the default 16px gap.
+
+## Examples
+
+### One slide at a time
+
+With full-width slides the indicators are enough on their own.
+
+<ComponentPreview name="carousel-single" />
+
+## API
+
+| Prop             | Type                      | Default          |
+| ---------------- | ------------------------- | ---------------- |
+| `aria-label`     | `string`                  | required name    |
+| `children`       | `ReactNode`               | required         |
+| `slideClassName` | `string`                  | `'basis-full'`   |
+| `gap`            | `number` (pixels)         | `16`             |
+| `showControls`   | `boolean`                 | `true`           |
+| `showIndicators` | `boolean`                 | `true`           |
+| `onPageChange`   | `(page: number) => void`  |                  |
+| `labels`         | `Partial<CarouselLabels>` | English defaults |
+| `className`      | `string`                  |                  |
+
+A page is one viewport width of scrolling, so two half-width slides make one page. The footer
+appears only when there is more than one page.
+
+`defaultCarouselLabels` exports `carousel` and `slide` (the role descriptions), `previous`,
+`next`, `pages` and the `slidePosition` (`{index} of {count}`) and `page`
+(`Page {page} of {count}`) templates. Override them through `labels` or `DSProvider`'s `carousel`
+namespace.
+
+The root is `data-slot="carousel"`. Inside are `carousel-viewport`, one `carousel-slide` per
+child, and `carousel-footer` with `carousel-indicator` buttons.
+
+## Accessibility and motion
+
+- The root is a named `section` with the role description "carousel"; give it an `aria-label` or
+  `aria-labelledby`. Each slide is a `group` described as a "slide" and labelled "2 of 5".
+- The viewport is a tab stop, so the arrow keys scroll it. Everything inside stays reachable; no
+  slide is hidden from assistive technology.
+- Previous and Next disable at the ends. The current page indicator carries `aria-current`.
+- Buttons scroll smoothly; under reduced or disabled motion they jump. Dragging and swiping are
+  the browser's own scrolling and follow its settings.
+- There is no autoplay. Content that changes on a timer is hard to read and harder to control.

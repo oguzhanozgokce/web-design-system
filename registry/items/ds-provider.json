@@ -2,7 +2,7 @@
   "name": "ds-provider",
   "type": "registry:ui",
   "title": "DSProvider",
-  "description": "Supplies locale, client-side routing, label overrides, icons and the motion preference to every component.",
+  "description": "Supplies locale, client-side routing, label overrides, icons, the motion preference and opt-in haptics to every component.",
   "category": "foundations",
   "files": ["ui/ds-provider.tsx"]
 }
