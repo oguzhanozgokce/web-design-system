@@ -11,6 +11,7 @@ behaviour are SDK contracts.
 - `content/docs/foundations/conventions.mdx`: public API and implementation conventions.
 - `docs/testing.md`: test selection, placement and verification.
 - `.claude/skills/ds-component/SKILL.md`: component delivery workflow.
+- `.claude/skills/ds-design-review/SKILL.md`: design-quality checklist for anything visible.
 - `docs/research/libraries.json` and `wave-2-requests.md`: historical evidence and source references,
   not current API instructions. Use web references when making design decisions.
 - `ROADMAP.md`: planned components and delivery status.
