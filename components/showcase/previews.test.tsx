@@ -13,11 +13,22 @@ function Previews() {
   );
 }
 
+function entrancesRunning() {
+  return document
+    .getAnimations()
+    .filter(
+      (animation) =>
+        animation.playState === 'running' &&
+        animation.effect?.getComputedTiming().endTime !== Infinity,
+    ).length;
+}
+
 describe('Gallery previews', () => {
   it('has no accessibility violations in light, dark and RTL', async () => {
     for (const options of [{}, { dark: true }, { locale: 'ar' }]) {
       const screen = await renderWithDS(<Previews />, options);
       await expect.element(screen.getByRole('button', { name: 'Save' }).first()).toBeVisible();
+      await expect.poll(entrancesRunning).toBe(0);
       await expectNoA11yViolations(screen.container);
       await screen.unmount();
     }
