@@ -25,8 +25,8 @@ import { DonutChart } from '@/components/ds/donut-chart';
 ```
 
 Use it for parts of one whole, with a handful of segments. The centre shows the total; pointing
-at a segment or its legend row keeps it at full strength, dims the rest and swaps the centre to
-that segment's value and share. Past five or six segments, or when people need to compare
+at a segment or its legend row thickens it, dims the rest and rolls the centre number to that
+segment's value, with its share beneath. Past five or six segments, or when people need to compare
 similar sizes, a [Bar Chart](/docs/components/charts/bar-chart) reads better.
 
 Inside a [Chart Card](/docs/components/charts/chart-card) it takes the card's title, description
@@ -37,7 +37,8 @@ and table toggle.
 ### Sizes, mono and status colours
 
 `size` is `sm`, `md` or `lg` (112, 160 and 208px) and `thickness` is the ring width as a
-percentage of the diameter. `palette="mono"` steps one hue; a segment's own `color` takes any
+percentage of the diameter. Segments have rounded ends and equal gaps by default, so each reads
+as its own piece and a very small share still shows as a dot; `caps="flat"` gives square ends with a hairline gap for a denser ring. `palette="mono"` steps one hue; a segment's own `color` takes any
 chart role, which suits statuses. A small ring can drop the legend when the labels live nearby.
 
 <ComponentPreview name="donut-chart-mono" />
@@ -58,6 +59,7 @@ active segment call it with one `DonutPoint`.
 | `segments`                                          | `readonly DonutSegment[]`         | required               |
 | `size`                                              | `'sm' \| 'md' \| 'lg'`            | `'md'`                 |
 | `thickness`                                         | `number`                          | `14`                   |
+| `caps`                                              | `'round' \| 'flat'`               | `'round'`              |
 | `palette`                                           | `'categorical' \| 'mono'`         | `'categorical'`        |
 | `monoColor`                                         | `'primary' \| 'neutral'`          | `'primary'`            |
 | `showLegend`                                        | `boolean`                         | `true`                 |
@@ -80,7 +82,8 @@ not zero; a zero segment stays in the legend and table without an arc.
 `unavailable`, `empty` and the `segmentAnnouncement` template. Override them through `labels` or
 `DSProvider`'s `donutChart` namespace. Values and percentages follow the provider locale.
 
-The root is `data-slot="donut-chart"` with `data-palette`, `data-view` and `data-active`. Inside
+The root is `data-slot="donut-chart"` with `data-palette`, `data-view`, `data-caps` and
+`data-active`. Inside
 are `donut-ring`, one `donut-arc` per drawn segment with `data-active` or `data-dimmed`,
 `donut-center`, and `donut-legend` with `donut-legend-item` rows.
 
@@ -93,7 +96,10 @@ are `donut-ring`, one `donut-arc` per drawn segment with `data-active` or `data-
   value and its share.
 - Segments are separated by a gap, so neighbouring colours never rely on hue alone, and the
   legend names each one.
-- The ring draws in once over 700ms when it scrolls into view. Emphasis is an opacity change,
-  150ms to dim and 250ms to restore, and stays under reduced motion; the draw-in does not.
+- Segments draw in one after another, 90ms apart, when the ring scrolls into view, and ease to
+  new lengths when the data changes. The active segment grows 4% thicker over 250ms and the
+  centre number rolls.
+- Under reduced motion the ring appears complete, the active segment keeps its thickness and
+  the number changes in place; dimming, an opacity change, stays.
 - With `haptics` on `DSProvider`, touching a new segment plays a short tick and a touch that
   calls `onAction` plays a tap.

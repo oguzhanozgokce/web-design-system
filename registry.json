@@ -776,6 +776,7 @@
         "@ds/labels",
         "@ds/license",
         "@ds/motion",
+        "@ds/rolling-number",
         "@ds/use-controllable-state",
         "@ds/utils"
       ],

@@ -1,7 +1,6 @@
 'use client';
 
 import {
-  useId,
   useMemo,
   useRef,
   useState,
@@ -30,6 +29,7 @@ import {
   type ChartView,
 } from '@/registry/ds/ui/chart';
 import { useHaptics, useLabels } from '@/registry/ds/ui/ds-provider';
+import { RollingNumber } from '@/registry/ds/ui/rolling-number';
 
 export interface DonutSegment {
   id: string;
@@ -46,6 +46,8 @@ export interface DonutPoint {
 }
 
 export type DonutChartSize = 'sm' | 'md' | 'lg';
+
+export type DonutChartCaps = 'round' | 'flat';
 
 export interface DonutChartLabels {
   title: string;
@@ -77,10 +79,7 @@ export const donutChartStyles = tv({
     body: 'flex flex-wrap items-center gap-x-8 gap-y-5',
     ring: 'focus-ring relative shrink-0 rounded-full',
     svg: 'size-full -rotate-90 overflow-visible',
-    arc: [
-      'fill-none stroke-(--chart-color) [pointer-events:stroke]',
-      'transition-opacity duration-250 ease-out data-[dimmed]:opacity-[0.38] data-[dimmed]:duration-150',
-    ],
+    arc: 'fill-none stroke-(--chart-color) [pointer-events:stroke] data-[dimmed]:opacity-[0.38]',
     center:
       'pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-6 text-center',
     centerValue: 'font-semibold tracking-tight text-on-surface tabular-digits',
@@ -104,7 +103,7 @@ export const donutChartStyles = tv({
       true: { arc: 'cursor-pointer', legendItem: 'cursor-pointer' },
     },
     instant: {
-      true: { arc: 'transition-none', legendItem: 'transition-none' },
+      true: { legendItem: 'transition-none' },
     },
   },
 });
@@ -113,6 +112,7 @@ export interface DonutChartProps extends Omit<ComponentProps<'div'>, 'children'>
   segments: readonly DonutSegment[];
   size?: DonutChartSize;
   thickness?: number;
+  caps?: DonutChartCaps;
   palette?: ChartPalette;
   monoColor?: ChartMonoRole;
   view?: ChartView;
@@ -130,6 +130,7 @@ export function DonutChart({
   segments,
   size = 'md',
   thickness = 14,
+  caps = 'round',
   palette = 'categorical',
   monoColor = 'primary',
   view: viewProp,
@@ -152,10 +153,21 @@ export function DonutChart({
   const { locale } = useLocale();
   const motion = useChartMotion(isAnimated);
   const haptic = useHaptics();
-  const maskId = useId();
   const ringRef = useRef<HTMLDivElement>(null);
   const revealed = useChartReveal(ringRef, motion.spatial);
-  const layout = useMemo(() => donutLayout(segments.map((segment) => segment.value)), [segments]);
+  const isRound = caps === 'round';
+  const radius = 50 - thickness / 2;
+  const cap = isRound ? (thickness / 2 / (2 * Math.PI * radius)) * 100 : 0;
+  const ease = `cubic-bezier(${motionEasings.fluid.join(',')})`;
+  const layout = useMemo(
+    () =>
+      donutLayout(
+        segments.map((segment) => segment.value),
+        isRound ? 2.5 : 1,
+        cap * 2,
+      ),
+    [segments, isRound, cap],
+  );
   const number = useMemo(
     () => new Intl.NumberFormat(locale, valueFormatOptions),
     [locale, valueFormatOptions],
@@ -177,7 +189,6 @@ export function DonutChart({
   const view = viewProp ?? host?.view ?? 'chart';
   const labelledBy = ariaLabelledby ?? (ariaLabel ? undefined : host?.labelledBy);
   const name = ariaLabel ?? (labelledBy ? undefined : t.title);
-  const radius = 50 - thickness / 2;
   const colorOf = (segment: DonutSegment, index: number): ChartColor =>
     segment.color ??
     (palette === 'mono'
@@ -258,6 +269,7 @@ export function DonutChart({
       data-slot="donut-chart"
       data-palette={palette}
       data-view={view}
+      data-caps={caps}
       data-active={(view === 'chart' && activeIndex !== null) || undefined}
       className={styles.root({ className: [chartMonoRoleClasses[monoColor], className] })}
       aria-describedby={ariaDescribedby ?? host?.describedBy}
@@ -285,28 +297,24 @@ export function DonutChart({
                 }}
               >
                 <svg aria-hidden="true" viewBox="0 0 100 100" className={styles.svg()}>
-                  <mask id={maskId} maskUnits="userSpaceOnUse" style={{ maskType: 'alpha' }}>
-                    <circle
-                      cx="50"
-                      cy="50"
-                      r={radius}
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth={thickness + 2}
-                      pathLength={100}
-                      strokeDasharray="100 100"
-                      style={{
-                        strokeDashoffset: revealed ? 0 : 100,
-                        transition: motion.spatial
-                          ? `stroke-dashoffset 700ms cubic-bezier(${motionEasings.fluid.join(',')})`
-                          : undefined,
-                      }}
-                    />
-                  </mask>
-                  <g mask={`url(#${maskId})`}>
+                  <g>
                     {segments.map((segment, index) => {
                       const arc = layout.arcs[index];
                       if (arc.length === 0) return null;
+                      const isClosed = arc.length >= 100;
+                      const inset = isClosed ? 0 : cap;
+                      const dash = Math.max(0.01, arc.length - inset * 2);
+                      const isActive = activeIndex === index;
+                      const isDimmed = activeIndex !== null && !isActive;
+                      const delay = Math.min(index * 90, 450);
+                      const transition = [
+                        motion.spatial && `stroke-dasharray 700ms ${ease} ${delay}ms`,
+                        motion.spatial && `stroke-dashoffset 700ms ${ease}`,
+                        motion.spatial && `stroke-width 250ms ${ease}`,
+                        motion.effects && `opacity ${isDimmed ? 150 : 250}ms ease-out`,
+                      ]
+                        .filter(Boolean)
+                        .join(', ');
                       return (
                         <circle
                           key={segment.id}
@@ -314,12 +322,16 @@ export function DonutChart({
                           cy="50"
                           r={radius}
                           pathLength={100}
-                          strokeWidth={thickness}
-                          strokeDasharray={`${arc.length} ${100 - arc.length}`}
-                          strokeDashoffset={-arc.start}
+                          strokeLinecap={isRound && !isClosed && revealed ? 'round' : 'butt'}
                           data-slot="donut-arc"
-                          data-active={activeIndex === index || undefined}
-                          data-dimmed={(activeIndex !== null && activeIndex !== index) || undefined}
+                          data-active={isActive || undefined}
+                          data-dimmed={isDimmed || undefined}
+                          style={{
+                            strokeWidth: isActive && motion.spatial ? thickness + 4 : thickness,
+                            strokeDasharray: revealed ? `${dash} ${100 - dash}` : '0 100',
+                            strokeDashoffset: -(arc.start + inset),
+                            transition: transition || undefined,
+                          }}
                           className={styles.arc({
                             className: chartColorClasses[colorOf(segment, index)],
                           })}
@@ -337,7 +349,15 @@ export function DonutChart({
                 </svg>
                 <div aria-hidden="true" data-slot="donut-center" className={styles.center()}>
                   <span className={styles.centerValue()}>
-                    {formatValue(shown ? shown.value : layout.total)}
+                    {shown && shown.value === null ? (
+                      t.unavailable
+                    ) : (
+                      <RollingNumber
+                        value={shown ? shown.value! : layout.total}
+                        formatOptions={valueFormatOptions}
+                        isAnimated={isAnimated}
+                      />
+                    )}
                   </span>
                   <span className={styles.centerLabel()}>
                     {shown ? `${shown.segment.label} ${formatShare(shown.share)}` : t.total}

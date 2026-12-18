@@ -120,7 +120,8 @@ Nothing enters from `scale(0)`: small marks such as badges start at 0.9 with opa
 at their documented scale.
 
 Chart rules: a chart animates its geometry once on first view and again when data changes; hover
-and focus change only opacity or colour and never move a mark. Reveal staggers stay capped so a
+and focus change only opacity or colour and never move a mark (the donut's active segment
+thickens in place, see 2.54). Reveal staggers stay capped so a
 long series does not delay reading. Keyboard moves use the same timings as the pointer and never
 add a delay. Transitions, not keyframes, drive every hover state so a fast pointer can retarget
 them mid-flight.
@@ -476,11 +477,16 @@ touch. Only the Dialog entrance animates; filtering is instant.
 
 ### 2.54 Donut chart
 
-A ring 112, 160 or 208px across with a 14% stroke and a 1% gap between segments, categorical by
-default. The centre holds the total at 24px semibold with a 12px label, and swaps to the active
-segment. The legend sits beside it, wrapping below when narrow, with a 10px swatch, the label and
-the share. Emphasis follows the funnel rule: 38% opacity for the rest, 150ms to dim and 250ms to
-restore. The ring draws in once over 700ms on `ease-fluid`.
+A ring 112, 160 or 208px across with a 14% stroke, categorical by default. Segments have round
+ends drawn inside their share and equal 2.5% gaps, so each is a separate pill and a small share
+is never thinner than a dot; flat caps use a 1% gap. The centre holds the total at 24px semibold
+with a 12px label. The legend sits beside it, wrapping below when narrow, with a 10px swatch, the
+label and the share.
+
+Segments draw in one after another, 90ms apart over 700ms on `ease-fluid`. The active segment
+grows 4% thicker over 250ms while the rest drop to 38% opacity, and the centre number rolls to
+its value. This is the one chart whose active mark changes size: it grows in place and nothing
+shifts position. Reduced motion keeps only the dimming.
 
 ## 3. Variant API for actions and the rest of the library
 
