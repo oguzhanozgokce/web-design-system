@@ -120,7 +120,8 @@ Nothing enters from `scale(0)`: small marks such as badges start at 0.9 with opa
 at their documented scale.
 
 Chart rules: a chart animates its geometry once on first view and again when data changes; hover
-and focus change only opacity or colour and never move a mark. Reveal staggers stay capped so a
+and focus change only opacity or colour and never move a mark (the donut's active segment
+thickens in place, see 2.54). Reveal staggers stay capped so a
 long series does not delay reading. Keyboard moves use the same timings as the pointer and never
 add a delay. Transitions, not keyframes, drive every hover state so a fast pointer can retarget
 them mid-flight.
@@ -459,6 +460,33 @@ A native scroll row with start-edge snapping and a 16px gap. Below it, 6px page 
 targets sit at the start and two small outline icon buttons at the end; the current dot widens to
 16px in the surface text role. Buttons scroll smoothly, or jump under reduced motion. No autoplay
 and no controls over the content. Show part of the next slide so the row reads as scrollable.
+
+### 2.52 Theme toggle
+
+IconButton geometry, `ghost` by default, showing the theme a press will give. The new theme is
+revealed by a circle growing from the button's centre over 450ms on `ease-fluid`; the old theme
+does not move or fade. Reduced motion cross-fades in 300ms and disabled motion switches at once.
+This is the only animation in a theme change.
+
+### 2.53 Command palette
+
+A `lg` Dialog pinned 12vh from the top on wider screens. A borderless 48px search row with a 20px
+icon and 16px text sits above a Menu with 8px padding; its bottom hairline turns primary while the
+field has keyboard focus. A 12px hint row with small Kbd keys closes the surface and is hidden on
+touch. Only the Dialog entrance animates; filtering is instant.
+
+### 2.54 Donut chart
+
+A ring 112, 160 or 208px across with a 14% stroke, categorical by default. Segments have round
+ends drawn inside their share and equal 2.5% gaps, so each is a separate pill and a small share
+is never thinner than a dot; flat caps use a 1% gap. The centre holds the total at 24px semibold
+with a 12px label. The legend sits beside it, wrapping below when narrow, with a 10px swatch, the
+label and the share.
+
+Segments draw in one after another, 90ms apart over 700ms on `ease-fluid`. The active segment
+grows 4% thicker over 250ms while the rest drop to 38% opacity, and the centre number rolls to
+its value. This is the one chart whose active mark changes size: it grows in place and nothing
+shifts position. Reduced motion keeps only the dimming.
 
 ## 3. Variant API for actions and the rest of the library
 

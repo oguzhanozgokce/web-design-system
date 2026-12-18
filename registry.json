@@ -507,6 +507,34 @@
       ]
     },
     {
+      "name": "command-palette",
+      "type": "registry:ui",
+      "title": "Command Palette",
+      "description": "A dialog that opens from a keyboard shortcut, filters commands as you type and runs the focused one, built from Dialog, Menu and Kbd.",
+      "categories": [
+        "overlays"
+      ],
+      "dependencies": [
+        "react-aria-components"
+      ],
+      "registryDependencies": [
+        "@ds/dialog",
+        "@ds/ds-provider",
+        "@ds/kbd",
+        "@ds/license",
+        "@ds/menu",
+        "@ds/use-controllable-state",
+        "@ds/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ds/ui/command-palette.tsx",
+          "type": "registry:ui",
+          "target": "@ui/command-palette.tsx"
+        }
+      ]
+    },
+    {
       "name": "content-state",
       "type": "registry:ui",
       "title": "Content State",
@@ -728,6 +756,40 @@
           "path": "registry/ds/ui/divider.tsx",
           "type": "registry:ui",
           "target": "@ui/divider.tsx"
+        }
+      ]
+    },
+    {
+      "name": "donut-chart",
+      "type": "registry:ui",
+      "title": "Donut Chart",
+      "description": "A ring of proportional segments that draws in, emphasises the hovered or focused segment and shows its value in the centre, with a legend and an accessible data table.",
+      "categories": [
+        "charts"
+      ],
+      "dependencies": [
+        "react-aria-components"
+      ],
+      "registryDependencies": [
+        "@ds/chart",
+        "@ds/ds-provider",
+        "@ds/labels",
+        "@ds/license",
+        "@ds/motion",
+        "@ds/rolling-number",
+        "@ds/use-controllable-state",
+        "@ds/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ds/ui/donut-chart.tsx",
+          "type": "registry:ui",
+          "target": "@ui/donut-chart.tsx"
+        },
+        {
+          "path": "registry/ds/lib/donut-chart.ts",
+          "type": "registry:lib",
+          "target": "@lib/donut-chart.ts"
         }
       ]
     },
@@ -2250,6 +2312,29 @@
           "path": "registry/ds/lib/theme-scope.ts",
           "type": "registry:lib",
           "target": "@lib/theme-scope.ts"
+        }
+      ]
+    },
+    {
+      "name": "theme-toggle",
+      "type": "registry:ui",
+      "title": "Theme Toggle",
+      "description": "An icon button that switches light and dark, revealing the new theme in a circle that grows from the button, with a stored choice and a boot script that prevents a flash.",
+      "categories": [
+        "actions"
+      ],
+      "registryDependencies": [
+        "@ds/color-scheme",
+        "@ds/ds-provider",
+        "@ds/icon-button",
+        "@ds/license",
+        "@ds/motion"
+      ],
+      "files": [
+        {
+          "path": "registry/ds/ui/theme-toggle.tsx",
+          "type": "registry:ui",
+          "target": "@ui/theme-toggle.tsx"
         }
       ]
     },

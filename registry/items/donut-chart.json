@@ -1,0 +1,8 @@
+{
+  "name": "donut-chart",
+  "type": "registry:ui",
+  "title": "Donut Chart",
+  "description": "A ring of proportional segments that draws in, emphasises the hovered or focused segment and shows its value in the centre, with a legend and an accessible data table.",
+  "category": "charts",
+  "files": ["ui/donut-chart.tsx", "lib/donut-chart.ts"]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "command-palette",
+  "type": "registry:ui",
+  "title": "Command Palette",
+  "description": "A dialog that opens from a keyboard shortcut, filters commands as you type and runs the focused one, built from Dialog, Menu and Kbd.",
+  "category": "overlays",
+  "files": ["ui/command-palette.tsx"]
+}
