@@ -1,0 +1,88 @@
+---
+title: Theme Toggle
+description: An icon button that switches light and dark, revealing the new theme in a circle that grows from the button, with a stored choice and a boot script that prevents a flash.
+---
+
+<ComponentPreview name="theme-toggle-demo" />
+
+## Installation
+
+<InstallCommand name="theme-toggle" />
+
+## Usage
+
+```tsx
+import { ThemeToggle } from '@/components/ds/theme-toggle';
+
+<ThemeToggle />;
+```
+
+On its own the button manages the page: it sets `.dark` or `.light` on the root element, saves
+the choice in `localStorage` and restores it on the next visit. It reads the root element, so it
+stays correct when something else changes the theme.
+
+The new theme appears as a circle growing from the button over 450ms, using the browser's View
+Transitions. Where they are not supported the theme changes at once.
+
+### Avoid a flash on load
+
+A stored dark theme would otherwise paint light first. Put the boot script in `<head>`, before
+your styles:
+
+```tsx
+import { ThemeModeScript } from '@/components/ds/theme-toggle';
+
+<html lang="en" suppressHydrationWarning>
+  <head>
+    <ThemeModeScript />
+  </head>
+  <body>{children}</body>
+</html>;
+```
+
+`themeModeBootScript(storageKey)` returns the same code as a string for a framework that writes
+its own script tags. Pass a `nonce` under a strict Content Security Policy.
+
+## Examples
+
+### With your own theme state
+
+Pass `mode` and `onModeChange` when a theme library or your own state owns the theme. The button
+then changes nothing itself and stores nothing; it calls you inside the transition, so the reveal
+still plays. The preview above themes one panel this way, and this site's own theme switch is the
+same component connected to its theme provider.
+
+```tsx
+const { resolvedTheme, setTheme } = useTheme();
+
+<ThemeToggle mode={resolvedTheme === 'dark' ? 'dark' : 'light'} onModeChange={setTheme} />;
+```
+
+## API
+
+| Prop                      | Type                                | Default           |
+| ------------------------- | ----------------------------------- | ----------------- |
+| `mode`                    | `'light' \| 'dark'`                 | the page's theme  |
+| `onModeChange`            | `(mode: 'light' \| 'dark') => void` |                   |
+| `storageKey`              | `string`                            | `'ds-theme'`      |
+| `variant`, `tone`, `size` | IconButton's style props            | `'ghost'`, `'md'` |
+| `labels`                  | `Partial<ThemeToggleLabels>`        | English defaults  |
+| `className`               | `string`                            |                   |
+
+`ThemeModeScript` takes `storageKey` and `nonce`. `defaultThemeToggleLabels` exports `toDark`
+("Switch to dark theme") and `toLight` ("Switch to light theme"); override them through `labels`
+or `DSProvider`'s `themeToggle` namespace. `themeToggleRevealDuration` exports the 450ms timing.
+
+The button is IconButton's element with `data-mode` of `light` or `dark`. During the reveal the
+root element carries `data-ds-theme-reveal`.
+
+## Accessibility and motion
+
+- The accessible name says what pressing will do and changes with the theme. The icon shows the
+  theme you will get: a moon in light, a sun in dark.
+- The reveal starts at the button, so it explains what changed and where from. It is the one
+  expressive moment in a theme change; nothing else should animate with it.
+- Under reduced motion the theme cross-fades without the circle. With motion disabled it changes
+  at once.
+- The reveal styles ship inside the component as a React 19 hoisted `<style>`, and the boot script
+  is inline; a Content Security Policy must allow both, by nonce or `'unsafe-inline'`.

@@ -1,0 +1,8 @@
+{
+  "name": "theme-toggle",
+  "type": "registry:ui",
+  "title": "Theme Toggle",
+  "description": "An icon button that switches light and dark, revealing the new theme in a circle that grows from the button, with a stored choice and a boot script that prevents a flash.",
+  "category": "actions",
+  "files": ["ui/theme-toggle.tsx"]
+}

@@ -56,7 +56,7 @@ Historical references and proposals: `docs/research/wave-2-requests.md`.
 | DateField, TimeField, DatePicker, DateRangePicker                                   | date-time    | DatePicker, DateRangePicker, DateField | ⬜     |
 | OtpField                                                                            | inputs       | own, single hidden input (Bencho idea) | ⬜     |
 | TagField / MultiSelect                                                              | inputs       | ComboBox + TagGroup                    | ⬜     |
-| CommandPalette                                                                      | navigation   | Autocomplete, Dialog                   | ⬜     |
+| CommandPalette (shortcut, type-to-filter, Menu items as commands)                   | overlays     | Autocomplete, Dialog, Menu, Kbd        | ✅     |
 | ColorPicker, ColorArea, ColorSlider, ColorSwatch                                    | inputs       | Color* components                      | ⬜     |
 | FileDropzone, FileList, FileUpload (after Bencho's upload dropzone)                 | inputs       | DropZone, FileTrigger, GridList        | ✅     |
 | NumberField compact layout, RollingNumber (after Bencho's rolling counter)          | inputs       | NumberField, own odometer              | ✅     |
@@ -80,6 +80,7 @@ Historical references and proposals: `docs/research/wave-2-requests.md`.
 | NotFound (animated missing-page state, catalogue 404)                               | feedback     | EmptyState, ButtonLink                 | ✅     |
 | Lightbox (thumbnails, fit/zoom, native pan, image retry)                            | overlays     | Dialog, Tabs, IconButton               | ✅     |
 | FunnelChart (stage flow, conversion rates, shared card/table)                       | charts       | ChartCard, own SVG geometry            | ✅     |
+| DonutChart (proportional ring, centre readout, legend, shared card/table)           | charts       | ChartCard, own SVG geometry            | ✅     |
 | Meter                                                                               | feedback     | Meter                                  | ⬜     |
 | SplitButton                                                                         | actions      | Button + Menu                          | ⬜     |
 | Form (validation, sections, actions)                                                | inputs       | Form                                   | ⬜     |
@@ -94,13 +95,16 @@ and virtualised rows; keyboard sort shortcuts; a bottom-of-viewport selection ba
 ✅ Marquee — constant-speed loop that pauses on hover, focus and a keyboard control, still under
 reduced motion.
 
+✅ ThemeToggle — light/dark switch that reveals the new theme in a circle from the button, with
+a stored choice and a boot script.
+
 ✅ HoldToConfirmButton — fills while held, drains on early release, confirms once with pending
 state for async actions.
 
 SlideToConfirm, SplitText / Typewriter / ShinyText / GradientText,
 SpotlightCard, ShineBorder / BorderBeam, MagneticButton, Reveal (`data-reveal`), ScrollProgress,
 LoadingIndicator (morphing shapes), DotGrid / GradientMesh / Aurora backgrounds, Confetti,
-ThemeToggle with view transitions, TiltCard, LiquidSwitch variant, UndoToast. DynamicIsland and the
+TiltCard, LiquidSwitch variant, UndoToast. DynamicIsland and the
 rolling counter moved into wave 2.
 
 ## Wave 4 — Blocks and page templates
