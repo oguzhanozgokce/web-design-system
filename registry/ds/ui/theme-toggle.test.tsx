@@ -59,6 +59,14 @@ describe('ThemeToggle', () => {
       .element(screen.getByRole('button', { name: 'Switch to dark theme' }))
       .toBeVisible();
     expect(themeModeBootScript('k')).toContain('localStorage.getItem("k")');
+    const hostile = themeModeBootScript('</script><script>alert(1)//\u2028');
+    expect(hostile).not.toMatch(/[<>\u2028]/);
+    expect(hostile).toContain('\\u003c\\u002fscript\\u003e');
+    expect(
+      new Function(
+        `return ${hostile.slice(hostile.indexOf('getItem(') + 8, hostile.indexOf(');if'))}`,
+      )(),
+    ).toBe('</script><script>alert(1)//\u2028');
   });
 
   it('leaves the page alone when controlled and is accessible in light, dark and RTL', async () => {

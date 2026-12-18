@@ -55,8 +55,20 @@ function readStoredMode(key: string): ColorMode | null {
   }
 }
 
+const scriptUnsafe: Record<string, string> = {
+  '<': '\\u003c',
+  '>': '\\u003e',
+  '/': '\\u002f',
+  '\u2028': '\\u2028',
+  '\u2029': '\\u2029',
+};
+
 export function themeModeBootScript(storageKey = 'ds-theme') {
-  return `(function(){try{var m=localStorage.getItem(${JSON.stringify(storageKey)});if(m==='dark'||m==='light'){var c=document.documentElement.classList;c.remove('light','dark');c.add(m)}}catch(e){}})()`;
+  const key = JSON.stringify(storageKey).replace(
+    /[<>/\u2028\u2029]/g,
+    (character) => scriptUnsafe[character],
+  );
+  return `(function(){try{var m=localStorage.getItem(${key});if(m==='dark'||m==='light'){var c=document.documentElement.classList;c.remove('light','dark');c.add(m)}}catch(e){}})()`;
 }
 
 export interface ThemeModeScriptProps {
